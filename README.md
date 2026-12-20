@@ -1,32 +1,32 @@
-# EMBERFALL — Cinematic Game Announcement Website
+# EMBERFALL — Game Announcement Website
 
-[![Live demo](https://img.shields.io/badge/Live%20demo-GitHub%20Pages-brightgreen)](https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/)
+A cinematic coming-soon site for **EMBERFALL**, a fictional action-RPG. Built as a portfolio piece: real animated video, scroll storytelling, and game-announcement structure — designed mobile-first so it stays smooth on mid-range phones.
 
-A fictional action-RPG announcement site built as a front-end portfolio piece: a coming-soon game page with a 28-second intro trailer (with an original synthesized score), a real-time WebGL world tour, scroll-driven storytelling, hero profiles, key-art gallery and editions.
+**Live:** https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/
 
-![EMBERFALL key art — a cloaked warden with an ember lantern overlooking a burning valley](https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/keyart.jpg)
+![EMBERFALL key art](assets/keyart.jpg)
 
-## Live site
+## What's inside
 
-**https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/**
+- **Intro trailer** — 29s cinematic cut with sound (Watch Intro Trailer)
+- **Living hero** — real animated world clip behind the title, live countdown to 19 March 2027
+- **Story beats** — scroll-driven ink-fill quotes over parallax stills
+- **How it plays** — Explore / Fight / Forge tabs, each with its own animated clip
+- **Video band** — the Ashbound army marching, full-bleed
+- **World tour** — three regions as sticky stacking cards with giant outlined names
+- **Heroes** — Kael Riven, Sera Vane, Mother Maren with stat panels
+- **Media gallery** — key art with lightbox, editions, wishlist signup, FAQ
+- **Ambient music** — starts on first tap, toggle in the nav
 
-## What is inside
+## Animation & performance
 
-- **Intro trailer** — 28s cinematic cut (cold open, escalation, title card) with a synthesized orchestral-style score, plus an ambient music toggle on the site
-- **WebGL world tour** — custom GLSL shader terrain with fBm ridges, height fog, atmospheric sky, ember particles and bloom post-processing (Three.js), with an adaptive quality ladder for phones
-- **Scroll storytelling** — GSAP ScrollTrigger + Lenis: pinned story beats with word-by-word ink fill, hero exit scrub, velocity-reactive marquee
-- **Gameplay pillars** — Explore / Fight / Forge tabs, each with a looping video
-- **Heroes** — character cards with a detail panel (portrait, quote, stats)
-- **Key art gallery** — WebGL displacement hover, lightbox with captions
-- **Coming-soon essentials** — live countdown, editions, wishlist form with validation, FAQ, progress rail
+- GSAP ScrollTrigger + Lenis (desktop wheel), native touch scrolling on phones
+- Split-line title reveals, clip-path image reveals, velocity marquee, ember particles, magnetic buttons and a custom cursor on desktop
+- Mobile-first budget: ~9,600px page at 390px width, no long pinned sections, one video playing at a time, off-screen video paused, lazy images
+- Verified with Playwright: zero long tasks under 4x CPU throttling, zero page errors, no horizontal overflow
 
 ## Tech
 
-HTML · CSS · JavaScript · Three.js (custom shaders) · GSAP + ScrollTrigger · Lenis · ffmpeg (trailer and music production)
+HTML · CSS · JavaScript · GSAP · ScrollTrigger · Lenis · GitHub Pages
 
-EMBERFALL is a fictional concept created for portfolio purposes. No real game, studio or release date exists.
-
-## Author
-
-Sajid Mahmud — front-end web designer, Dhaka, Bangladesh.
-[GitHub profile](https://github.com/sajidmahmud24k-ai) · [All live demos](https://github.com/sajidmahmud24k-ai/portfolio-demos)
+*EMBERFALL is a fictional concept created for portfolio purposes. Prices and platforms are demo content.*
