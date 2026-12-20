@@ -33,7 +33,7 @@ section{position:relative;z-index:1}.op{background:var(--bg)}
 #cd,#cr{position:fixed;left:0;top:0;z-index:99;pointer-events:none;border-radius:50%;display:none}
 #cd{width:6px;height:6px;margin:-3px;background:var(--em)}#cr{width:38px;height:38px;margin:-19px;border:1px solid rgba(237,230,218,.5)}
 @media(hover:hover) and (pointer:fine){#cd,#cr{display:block}body,a,button,summary{cursor:none}}
-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;background:rgba(8,9,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#EDE6DA;border-bottom:1px solid rgba(237,230,218,.08)}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;background:rgba(8,9,11,.94);color:#EDE6DA;border-bottom:1px solid rgba(237,230,218,.08)}
 nav a{text-decoration:none;font-size:14px;color:#fff}nav .hud{color:#fff}.nr{display:flex;gap:18px;align-items:center}
 #rl{position:fixed;top:calc(50px + env(safe-area-inset-top));left:16px;right:16px;z-index:55}
 #rt0{position:relative;height:2px;background:rgba(237,230,218,.18)}#rf{position:absolute;inset:0;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
@@ -140,7 +140,7 @@ details{border-bottom:1px solid #2a2622;padding:16px 0}summary{font:600 16px Arc
 <section id="hero"><video id="hv" autoplay muted loop playsinline preload="auto"></video>
 <div id="hc"><div id="tt"><p class="hud">A fictional action-RPG concept</p><h1 id="ttl" aria-label="Emberfall"></h1></div>
 <p class="cm hr">Coming 2027</p>
-<div class="bt hr"><button class="btn mag" id="tr">Watch Trailer</button><a class="btn mag" href="#wish">Wishlist</a></div></div>
+<div class="bt hr"><button class="btn mag" id="tr">Watch Fight Trailer</button><a class="btn mag" href="#wish">Wishlist</a></div></div>
 <div class="sh hud">Scroll</div></section>
 <section id="cdn" class="op"><div class="cdi"><p class="hud">Launch countdown · 19 March 2027 · fictional</p><div class="cbs"><div class="cb"><b>000</b><span class="hud">Days</span></div><div class="cb"><b>00</b><span class="hud">Hours</span></div><div class="cb"><b>00</b><span class="hud">Min</span></div><div class="cb"><b>00</b><span class="hud">Sec</span></div></div><ul class="hud plat"><li>PC</li><li>PS5</li><li>XBOX</li><li>· demo labels</li></ul></div></section>
 <section id="story"></section>
@@ -177,16 +177,16 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('
 gsap.registerPlugin(ScrollTrigger);
 let lenis=null;
 if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,wheelMultiplier:.95});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-const A={hero:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/hero-loop.mp4',trailer:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/trailer.mp4',key:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/keyart.jpg',kael:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/kael.jpg',sera:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/sera.jpg',maren:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/maren.jpg'};
-const P={key:A.key,kael:A.kael,sera:A.sera,maren:A.maren,mA:'https://images.squarespace-cdn.com/content/v1/62c0b87f8f221664c137e082/1679615419421-NYD5EB0JEYCKVMZVAJLB/unsplash-image-aNxgi1XbJdY.jpg?format=2500w',mB:'https://images.squarespace-cdn.com/content/v1/682fe3a65ba89a50e10f4a68/1760118130584-KNV2HIO27KRDXROV2BEB/unsplash-image-1OnoErWBmRk.jpg?format=2500w',fA:'https://images.squarespace-cdn.com/content/v1/671fd40c451bf7642f898938/1763347224412-GJY7EA0VQVPZZDN45N3D/unsplash-image-BS-Uxe8wU5Y.jpg?format=2500w',fB:'https://images.squarespace-cdn.com/content/v1/62e432c30eb6770a0a3f024f/d7f97d5d-acf9-45f1-848c-e9cc653029d4/kyle-glenn-SrASYZZpyjw-unsplash.jpg?format=2500w',oA:'https://theopolisinstitute.com/wp-content/uploads/1996/09/tim-marshall-qKlD2QlK-CY-unsplash-1568x1045.jpg',oB:'https://images.squarespace-cdn.com/content/v1/62d238a9b37451614509bace/1749676799601-P16L6L96YTPDW8XXR553/unsplash-image-ncJKXaCp-3A.jpg?format=2500w'};
+const A={hero:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/hero-loop.mp4',trailer:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/trailer2.mp4',key:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/keyart.jpg',kael:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/kael.jpg',sera:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/sera.jpg',maren:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/maren.jpg'};
+const P={key:A.key,kael:A.kael,sera:A.sera,maren:A.maren,fk:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/fight-kael.jpg',fs:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/fight-sera.jpg',mA:'https://images.squarespace-cdn.com/content/v1/62c0b87f8f221664c137e082/1679615419421-NYD5EB0JEYCKVMZVAJLB/unsplash-image-aNxgi1XbJdY.jpg?format=2500w',mB:'https://images.squarespace-cdn.com/content/v1/682fe3a65ba89a50e10f4a68/1760118130584-KNV2HIO27KRDXROV2BEB/unsplash-image-1OnoErWBmRk.jpg?format=2500w',fA:'https://images.squarespace-cdn.com/content/v1/671fd40c451bf7642f898938/1763347224412-GJY7EA0VQVPZZDN45N3D/unsplash-image-BS-Uxe8wU5Y.jpg?format=2500w',fB:'https://images.squarespace-cdn.com/content/v1/62e432c30eb6770a0a3f024f/d7f97d5d-acf9-45f1-848c-e9cc653029d4/kyle-glenn-SrASYZZpyjw-unsplash.jpg?format=2500w',oA:'https://theopolisinstitute.com/wp-content/uploads/1996/09/tim-marshall-qKlD2QlK-CY-unsplash-1568x1045.jpg',oB:'https://images.squarespace-cdn.com/content/v1/62d238a9b37451614509bace/1749676799601-P16L6L96YTPDW8XXR553/unsplash-image-ncJKXaCp-3A.jpg?format=2500w'};
 const hv=$('#hv');hv.muted=true;hv.loop=true;hv.playsInline=true;hv.poster=A.key;hv.src=A.hero;
 if(RM){const im=new Image();im.className='hvi';im.src=A.key;im.alt='';hv.replaceWith(im)}else hv.play().catch(()=>{});
 const ph=(k,c='',a='')=>`<div class="ph ${c}"><img src="${P[k]}" alt="${a}" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>`;
 const R=[{k:'Ashen Coast',a:'oA',b:'oB',c:'58.19°N',t:'Black sand, cold tide and the wrecks of a fleet that burned at anchor. The sea still smokes at dusk.'},{k:'Ember Peaks',a:'mA',b:'mB',c:'61.42°N',t:'Ridges lit from within. The last warm light on the continent lives up here, and so does whatever hunts by it.'},{k:'Drowned Vale',a:'fA',b:'fB',c:'62.07°N',t:'A forest sunk in fog. Nothing here has seen the sun in years, and it has learned to live without it.'}];
 const C=[{n:'Kael Riven',r:'Ashbound Warden',lv:42,i:'kael',q:'The sun owes us a morning.',l:'Once a sentinel of the Ashen Coast, Kael carries the last ember of the Fall in a cracked iron lantern. He walks toward the dying sun because everyone else has stopped.',s:[['Vitality',78],['Strength',92],['Focus',54],['Resolve',70]]},{n:'Sera Vane',r:'Ash Hunter',lv:38,i:'sera',q:'Fire leaves tracks. I follow them.',l:'A tracker of the Ashbound, Sera reads the burned land like a map. She hunts what the fire leaves behind and trusts no one who has not bled for the road.',s:[['Vitality',60],['Strength',58],['Focus',90],['Resolve',82]]},{n:'Mother Maren',r:'Forge-Keeper',lv:45,i:'maren',q:'Every blade remembers its fire.',l:'Keeper of the last forge in the Ember Peaks. Maren turns fallen embers into weapons and asks only one price: that you bring them home.',s:[['Vitality',88],['Strength',74],['Focus',46],['Resolve',95]]}];
-const GA=[['key','Key art — Emberfall'],['mA','Ember Peaks — first light'],['fA','Drowned Vale — mist line'],['oA','Ashen Coast — low tide'],['mB','Ember Peaks — the long wall'],['fB','Drowned Vale — pines'],['oB','Ashen Coast — slow water']];
+const GA=[['key','Key art — Emberfall'],['mA','Ember Peaks — first light'],['fA','Drowned Vale — mist line'],['oA','Ashen Coast — low tide'],['fk','Kael vs the Ashbound'],['fs','Sera — ember strike'],['oB','Ashen Coast — slow water']];
 const SB=[['fA','A dead sun hangs over a burning world.'],['oB','Three regions. One road. No way back.'],['mB','Carry the last ember home.']];
-const PL=[['Explore','mA','Climb, glide and ride across a seamless dying world. Every ridge you can see is a ridge you can reach.',['Ember Glide','Ash Riding','Sun Shrines']],['Fight','oA','Stance-based combat against the Ashbound. Read the swing, break the guard, answer with fire.',['Dodge','Parry','Ember Arts']],['Forge','fB','Craft weapons from fallen embers. What you carry is what you have survived.',['Ember Forging','Rune Carving','Ash Alchemy']]];
+const PL=[['Explore','mA','Climb, glide and ride across a seamless dying world. Every ridge you can see is a ridge you can reach.',['Ember Glide','Ash Riding','Sun Shrines']],['Fight','fk','Stance-based combat against the Ashbound. Read the swing, break the guard, answer with fire.',['Dodge','Parry','Ember Arts']],['Forge','fB','Craft weapons from fallen embers. What you carry is what you have survived.',['Ember Forging','Rune Carving','Ash Alchemy']]];
 const ED=[['Standard','The full journey',['Full EMBERFALL campaign','Three regions to cross','Photo mode']],['Deluxe','For the long road',['Everything in Standard','Digital soundtrack','Ember Warden armour set']],['Collector','Keep the last ember',['Everything in Deluxe','Statue of the last ember','Printed world map','Steelbook case']]];
 $('#ttl').innerHTML=[...'EMBERFALL'].map(c=>`<span class="ch" aria-hidden="true">${c}</span>`).join('');
 const words=t=>t.split(' ').map(w=>`<span class="wo"><span class="wi">${w}</span></span>`).join(' ');
@@ -433,5 +433,94 @@ else{lock(1);const o={v:0};
  gsap.to(o,{v:100,duration:2.2,ease:'power2.inOut',onUpdate:()=>{$('#pc').textContent=String(Math.round(o.v)).padStart(3,'0');$('#pbar').style.transform=`scaleX(${o.v/100})`},onComplete:intro});
  setTimeout(intro,3000)}
 addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+
+<style>
+.mq{overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,122,47,.25);border-bottom:1px solid rgba(255,122,47,.25);padding:14px 0;background:#0a090b;position:relative;z-index:2}
+.mq .mqi{display:inline-block;will-change:transform}
+.mq span{font-family:Cinzel,serif;font-size:clamp(18px,4.5vw,30px);letter-spacing:.14em;color:#EDE6DA;padding:0 18px}
+.mq b{color:#FF7A2F;font-weight:400}
+h2 .rule{display:block;height:2px;background:#FF7A2F;width:64px;margin-top:14px;transform-origin:left}
+#btt{position:fixed;right:16px;bottom:20px;z-index:70;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,122,47,.6);background:rgba(10,9,11,.9);color:#FF7A2F;font-size:18px;opacity:0;pointer-events:none;transition:opacity .3s}
+#btt.on{opacity:1;pointer-events:auto}
+#foot b .fl{display:inline-block}
+.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style>
+<script>
+(function(){
+function boot(){
+ if(!window.gsap||!window.ScrollTrigger){setTimeout(boot,200);return}
+ gsap.registerPlugin(ScrollTrigger);
+ ScrollTrigger.config({ignoreMobileResize:true});
+ gsap.ticker.lagSmoothing(0);
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // hero video pause off-screen
+ var hv=document.querySelector('#hv'),hero=document.querySelector('#hero');
+ if(hv&&hero&&'IntersectionObserver' in window){new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){hv.play&&hv.play().catch(function(){})}else{hv.pause&&hv.pause()}})},{threshold:.05}).observe(hero)}
+ if(RM){ScrollTrigger.refresh();return}
+ // hero exit scrub
+ gsap.to('#ttl',{scale:.92,y:-46,opacity:.2,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+ gsap.to('#hv',{scale:1.12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+ // story ink fill
+ document.querySelectorAll('.sty .q').forEach(function(q){
+   var ws=q.querySelectorAll('.wi'); if(!ws.length)return;
+   gsap.fromTo(ws,{opacity:.16},{opacity:1,stagger:.05,ease:'none',scrollTrigger:{trigger:q,start:'top 78%',end:'top 38%',scrub:true}});
+ });
+ // h2 ember rules
+ document.querySelectorAll('h2.rv').forEach(function(h){
+   var r=document.createElement('span');r.className='rule';h.appendChild(r);
+   gsap.fromTo(r,{scaleX:0},{scaleX:1,duration:.9,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 85%'}});
+ });
+ // marquee
+ var play=document.querySelector('#play');
+ if(play){
+   var mq=document.createElement('div');mq.className='mq';mq.setAttribute('aria-hidden','true');
+   var chunk='<span>EMBERFALL</span><b>·</b><span>COMING 2027</span><b>·</b><span>FACE THE ASHBOUND</span><b>·</b>';
+   mq.innerHTML='<div class="mqi">'+chunk.repeat(4)+'</div>';
+   play.parentNode.insertBefore(mq,play);
+   var tw=gsap.to(mq.firstChild,{xPercent:-25,ease:'none',duration:16,repeat:-1});
+   ScrollTrigger.create({onUpdate:function(s){var v=Math.abs(s.getVelocity()/500);tw.timeScale(Math.min(1+v,4)*(s.direction<0?-1:1))}});
+ }
+ // velocity skew
+ var skewTo=gsap.quickTo('.reg .pa,.reg .pb,#art .gim,#art img','skewY',{duration:.4,ease:'power2.out'});
+ ScrollTrigger.create({onUpdate:function(s){var v=gsap.utils.clamp(-4,4,s.getVelocity()/-260);skewTo(v)}});
+ // editions stagger
+ gsap.from('#ed article.ed',{y:44,opacity:0,stagger:.12,duration:.8,ease:'expo.out',scrollTrigger:{trigger:'#ed .eds',start:'top 82%'}});
+ // heroes image scale scrub
+ document.querySelectorAll('#heroes .card img').forEach(function(im){
+   gsap.fromTo(im,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:im,start:'top bottom',end:'top 40%',scrub:true}});
+ });
+ // gallery parallax (mobile-safe, transform only)
+ document.querySelectorAll('#art img').forEach(function(im){
+   gsap.fromTo(im,{yPercent:-4},{yPercent:4,ease:'none',scrollTrigger:{trigger:im,start:'top bottom',end:'bottom top',scrub:true}});
+ });
+ // footer letters
+ var fb=document.querySelector('#foot b');
+ if(fb){var txt=fb.textContent;fb.innerHTML=txt.split('').map(function(c){return '<span class="fl">'+(c===' '?'&nbsp;':c)+'</span>'}).join('');
+   gsap.from('#foot .fl',{y:26,opacity:0,stagger:.05,duration:.7,ease:'expo.out',scrollTrigger:{trigger:'#foot',start:'top 88%'}});}
+ // fight tab video
+ var pv=document.querySelector('.pv'),tabs=document.querySelector('.tabs');
+ if(pv&&tabs){
+   var fv=document.createElement('video');
+   fv.src='https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/fight-loop.mp4';
+   fv.poster='https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/fight-kael.jpg';
+   fv.muted=true;fv.loop=true;fv.playsInline=true;fv.setAttribute('playsinline','');fv.style.display='none';
+   pv.appendChild(fv);
+   function syncFight(){
+     var act=tabs.querySelector('[aria-selected="true"],.on,.act');
+     var isFight=act&&/fight/i.test(act.textContent);
+     if(isFight){fv.style.display='block';fv.play&&fv.play().catch(function(){})}else{fv.style.display='none';fv.pause&&fv.pause()}
+   }
+   tabs.addEventListener('click',function(){setTimeout(syncFight,60)});
+   setTimeout(syncFight,800);
+ }
+ // back to top
+ var btt=document.createElement('button');btt.id='btt';btt.textContent='↑';btt.setAttribute('aria-label','Back to top');document.body.appendChild(btt);
+ btt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+ ScrollTrigger.create({trigger:'#world',start:'bottom top',onEnter:function(){btt.classList.add('on')},onLeaveBack:function(){btt.classList.remove('on')}});
+ ScrollTrigger.refresh();
+}
+if(document.readyState==='complete')boot();else addEventListener('load',boot);
+})();
 </script>
 </body></html>
