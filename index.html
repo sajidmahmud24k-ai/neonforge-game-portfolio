@@ -1,119 +1,171 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EMBERFALL — Action RPG (fictional concept)</title>
-<meta name="description" content="EMBERFALL: a fictional action-RPG concept site. Portfolio demo.">
+<title>EMBERFALL — Coming 2027 (fictional concept)</title>
+<meta name="description" content="EMBERFALL, a fictional action-RPG announcement site. Portfolio demo.">
 <meta name="theme-color" content="#0b0a0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cinzel:wght@700;900&family=Cormorant+Garamond:ital,wght@1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 <style>
-:root{--bg:#0b0a0c;--em:#ff5a1f;--bn:#ece4d6;--dm:#9a9288}
+:root{--bg:#0b0a0c;--em:#FF7A2F;--bn:#EDE6DA;--dm:#A79E8E}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{color:var(--bn);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{color:var(--bn);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 body:after{content:"";position:fixed;inset:-50%;z-index:95;pointer-events:none;opacity:.06;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:gr .7s steps(5) infinite}
 @keyframes gr{20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
-.hud,.hc{font:11px/1.5 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dm)}
-.dsp,h1,h2,h3{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.02em;line-height:.92}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hud,.hc{font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dm)}
+h1,h2,h3,.dsp{font-family:Cinzel,'Times New Roman',serif;font-weight:700;text-transform:uppercase;letter-spacing:.04em;line-height:1.05}
+.q{font:italic 500 clamp(22px,3vw,30px)/1.4 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none}
+.sx,.rt,#hc{text-shadow:0 2px 16px rgba(0,0,0,.65)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 a{color:inherit}
-#cv,#fb{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-#fb,.nogl #cv{display:none}.nogl #fb{display:block}
-#fb:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,9,.3),rgba(8,7,9,.7))}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}.nogl #cv{display:none}
 #gcv{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;visibility:hidden}
-section{position:relative;z-index:1}
+section{position:relative;z-index:1}.op{background:var(--bg)}
 .ph{position:relative;overflow:hidden;background:linear-gradient(160deg,#1b2a30,#3a2418)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.1) saturate(.82) brightness(.88) sepia(.12) hue-rotate(-6deg)}
 .ph:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,42,48,.5),rgba(255,140,60,.14) 70%,rgba(20,8,0,.4));mix-blend-mode:soft-light;box-shadow:inset 0 0 90px rgba(0,0,0,.55)}
 #pre{position:fixed;inset:0;z-index:98;background:#0b0a0c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
-#pc{font-size:clamp(64px,18vw,160px);color:var(--bn)}
-#pl{width:min(260px,60vw);height:1px;background:#2a2622}#pbar{display:block;height:100%;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
+#pc{font:900 clamp(64px,18vw,160px)/1 Cinzel,serif}
+#pl0{width:min(260px,60vw);height:1px;background:#2a2622}#pbar{display:block;height:100%;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
 #cd,#cr{position:fixed;left:0;top:0;z-index:99;pointer-events:none;border-radius:50%;display:none}
-#cd{width:6px;height:6px;margin:-3px;background:var(--em)}#cr{width:38px;height:38px;margin:-19px;border:1px solid rgba(236,228,214,.5)}
-@media(hover:hover) and (pointer:fine){#cd,#cr{display:block}body,a,button{cursor:none}}
-nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;mix-blend-mode:difference;color:#fff}
-nav a{text-decoration:none;font-size:14px;color:#fff}
+#cd{width:6px;height:6px;margin:-3px;background:var(--em)}#cr{width:38px;height:38px;margin:-19px;border:1px solid rgba(237,230,218,.5)}
+@media(hover:hover) and (pointer:fine){#cd,#cr{display:block}body,a,button,summary{cursor:none}}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 6px;background:rgba(8,9,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#EDE6DA;border-bottom:1px solid rgba(237,230,218,.08)}
+nav a{text-decoration:none;font-size:14px;color:#fff}nav .hud{color:#fff}.nr{display:flex;gap:18px;align-items:center}
+#rl{position:fixed;top:calc(50px + env(safe-area-inset-top));left:16px;right:16px;z-index:55}
+#rt0{position:relative;height:2px;background:rgba(237,230,218,.18)}#rf{position:absolute;inset:0;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
+#rn{display:flex;justify-content:space-between;margin-top:6px}
+#rn a,#rcur{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(237,230,218,.6);text-decoration:none;text-shadow:0 0 6px #000;padding:2px 0;border-bottom:1px solid transparent;transition:color .3s}
+#rn a.on{color:var(--bn);border-color:var(--em)}#rcur{display:none}
+@media(max-width:699px){#rn{display:none;position:absolute;top:100%;left:-8px;margin-top:6px;flex-direction:column;gap:2px;background:rgba(8,7,9,.95);padding:8px 16px;border:1px solid #2a2622}#rn a{padding:9px 0}.ropen #rn{display:flex}#rcur{display:inline-flex;margin-top:6px;color:var(--bn);padding:6px 0}}
 .hc{position:fixed;z-index:40;pointer-events:none}.hc b{color:var(--bn);font-weight:400}
-.tl{top:calc(7vh + 16px);left:16px}.tr{top:calc(7vh + 16px);right:16px;text-align:right}
-.bl{bottom:calc(7vh + 14px);left:16px}.br{bottom:calc(7vh + 10px);right:16px;pointer-events:auto}
+.tl{top:calc(88px + env(safe-area-inset-top));left:16px}.bl{bottom:24px;left:16px}
 #hud{opacity:0;transition:opacity .6s}
-.bar{position:absolute;left:0;right:0;height:7vh;background:#000;z-index:4;pointer-events:none}.bar.t{top:0;transform-origin:top}.bar.b{bottom:0;transform-origin:bottom}
-#hero{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16px;gap:18px}
-#tt{filter:drop-shadow(0 0 26px rgba(255,90,31,.5));will-change:transform}
-#tt h1{font-size:clamp(40px,12.4vw,210px);overflow:hidden;padding:.05em .03em;white-space:nowrap;margin-top:8px}
-.ch{display:inline-block;transform:translateY(105%)}
-.sub{font-size:clamp(15px,2vw,19px);color:var(--bn);opacity:.85}
+@media(max-width:699px){.tl,.bl{display:none}}
+.vt{display:none}
+@media(min-width:1360px){.vt{display:block;position:fixed;left:18px;top:50%;z-index:30;writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%);pointer-events:none}}
+#hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;overflow:hidden;background:#000}
+#hv,.hvi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(5,6,8,.88),rgba(5,6,8,.4) 50%,rgba(5,6,8,.65))}
+#hc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px}
+#tt h1{font-size:clamp(38px,10.4vw,190px);font-weight:900;white-space:nowrap;overflow:hidden;padding:.08em .04em;margin-top:8px}
+.ch{display:inline-block}
+.cm{font:700 clamp(14px,2.2vw,22px) Cinzel,serif;letter-spacing:.4em;text-transform:uppercase;color:var(--em);padding-left:.4em}
+.sh{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;text-align:center}
+.sh:after{content:"";display:block;width:1px;height:34px;background:var(--bn);margin:8px auto 0;animation:sl 1.8s ease-in-out infinite}
 .bt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.btn{display:inline-block;padding:14px 26px;border:1px solid var(--em);color:var(--bn);background:rgba(255,90,31,.12);font:11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;backdrop-filter:blur(4px);transition:background .3s,color .3s}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--em);color:var(--bn);background:rgba(255,122,47,.12);font:600 14px/1.2 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;backdrop-filter:blur(4px);transition:background .3s,color .3s}
 .btn:hover{background:var(--em);color:#0b0a0c}
-.mq{position:absolute;left:0;right:0;bottom:calc(7vh + 62px);overflow:hidden;border-block:1px solid rgba(236,228,214,.14);padding:8px 0}
-.mt{display:flex;width:max-content;white-space:nowrap}.mt span{font:11px 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--dm);padding-right:2ch}
+.in{max-width:1280px;margin:auto;padding:12vh 16px}
+.in h2{font-size:clamp(30px,5vw,72px);margin:10px 0 28px;max-width:16ch}
+.rv{opacity:0;transform:translateY(46px)}
+.cdi{padding:7vh 16px;display:flex;flex-direction:column;gap:18px;align-items:center;text-align:center}
+.cbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(720px,100%)}
+.cb{border:1px solid #2a2622;padding:14px 4px;background:#100e11;display:flex;flex-direction:column;gap:6px}.cb b{font:900 clamp(24px,6.6vw,72px)/1 Cinzel,serif;color:var(--bn)}
+.plat{display:flex;gap:18px;list-style:none;flex-wrap:wrap;justify-content:center}
+#story{height:100vh;height:100svh;overflow:hidden;background:#0b0a0c}
+.sty{position:absolute;inset:0;visibility:hidden}.sty>.ph{position:absolute;inset:0}
+.sty:before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(5,6,8,.6),rgba(5,6,8,.86))}
+.sn{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);font:900 clamp(120px,34vw,420px)/1 Cinzel,serif;color:transparent;-webkit-text-stroke:1px rgba(237,230,218,.2);pointer-events:none}
+.sx{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding:0 6vw}
+.sx .q{max-width:26ch;font-size:clamp(24px,3.4vw,30px)}
+.wo{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .08em}.wi{display:inline-block}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tab{flex:1;padding:14px 6px;border:1px solid #2a2622;font:600 14px Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dm);transition:all .3s}
+.tab.on{border-color:var(--em);color:var(--bn);background:rgba(255,122,47,.12)}
+.pg{display:grid;gap:22px;grid-template-columns:1fr}
+.pv{position:relative;aspect-ratio:4/3;background:#100e11}.pvi{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
+.pt{display:flex;flex-direction:column;gap:14px;align-items:flex-start}.pt h3{font-size:clamp(30px,4.6vw,60px)}.pt p{max-width:48ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid var(--em);padding:6px 12px;font:500 12px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+@media(min-width:900px){.pg{grid-template-columns:1.2fr 1fr;align-items:center;gap:48px}}
 #world{height:100vh;height:100svh;overflow:hidden}
 .reg{position:absolute;inset:0;visibility:hidden}
-.reg:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,7,9,.84),rgba(8,7,9,0) 58%),linear-gradient(90deg,rgba(8,7,9,.5),transparent 60%)}
+.reg:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,6,8,.86),rgba(5,6,8,0) 58%),linear-gradient(90deg,rgba(5,6,8,.55),transparent 60%)}
+.gn{position:absolute;left:0;right:0;top:12vh;text-align:center;z-index:0;font:900 clamp(44px,13vw,230px)/1 Cinzel,serif;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(237,230,218,.28);pointer-events:none}
 .pa{position:absolute;right:6vw;top:15vh;width:min(46vw,680px);aspect-ratio:3/2}
 .pb{position:absolute;right:34vw;bottom:13vh;width:min(20vw,300px);aspect-ratio:3/4}
-.rt{position:absolute;left:6vw;bottom:13vh;width:min(480px,40vw)}
-.rt h2{font-size:clamp(34px,6vw,96px);margin:8px 0 14px}.rt p:last-child{color:var(--bn);opacity:.85}
-#rail{position:absolute;left:6vw;right:6vw;bottom:7vh;height:1px;background:rgba(236,228,214,.2);z-index:3}#rail i{display:block;height:100%;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
-.in{max-width:1280px;margin:auto;padding:12vh 16px}
-#chars,#gal,#foot{background:var(--bg)}
-#chars h2,#gal h2{font-size:clamp(34px,6vw,90px);margin:10px 0 34px;max-width:14ch}
-.rv{opacity:0;transform:translateY(46px)}
+.rt{position:absolute;left:6vw;bottom:13vh;width:min(480px,40vw);isolation:isolate}
+.rt:before{content:"";position:absolute;inset:-44px -34px -30px -44px;z-index:-1;background:radial-gradient(ellipse at 35% 60%,rgba(5,6,8,.85),rgba(5,6,8,.5) 55%,transparent 78%)}
+.rt h2{font-size:clamp(30px,4.6vw,72px);margin:8px 0 14px;max-width:none}
+#rail{position:absolute;left:6vw;right:6vw;bottom:7vh;height:1px;background:rgba(237,230,218,.2);z-index:3}#rail i{display:block;height:100%;background:var(--em);transform-origin:0 0;transform:scaleX(0)}
 .cg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .card{text-align:left;display:block;position:relative;background:#100e11}.card .ph{aspect-ratio:4/5}
-.ci{position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(0deg,rgba(8,7,9,.92),transparent);z-index:2;display:flex;flex-direction:column;gap:2px}
-.ci b{font-size:clamp(15px,2.2vw,24px)}.ci i{font-style:normal;color:var(--em)}
+.ci{position:absolute;left:0;right:0;bottom:0;padding:12px;background:linear-gradient(0deg,rgba(5,6,8,.92),transparent);z-index:2;display:flex;flex-direction:column;gap:3px}
+.ci b{font-size:clamp(15px,2vw,22px)}.ci i,.in i{font-style:normal;color:var(--bn)}
 .card.lk img{filter:blur(6px) brightness(.45) grayscale(.6) contrast(1.2)}
-.gg{display:grid;gap:12px;grid-template-columns:1fr}.gt{position:relative;cursor:pointer}.gt .ph{aspect-ratio:3/2}.gt.gl img{opacity:0}.gt figcaption{padding-top:8px}
-@media(min-width:700px){.gg{grid-template-columns:repeat(2,1fr)}}
+.gg{display:grid;gap:18px 12px;grid-template-columns:1fr}.gt{cursor:pointer}.gt .ph{aspect-ratio:3/2}.gt:first-child .ph{aspect-ratio:16/9}.gt.gl img{opacity:0}.gt figcaption{padding-top:8px}
+.eds{display:grid;gap:12px;grid-template-columns:1fr;margin-bottom:28px}
+.ed{border:1px solid #2a2622;background:#100e11;padding:24px;display:flex;flex-direction:column;gap:12px}.ed h3{font-size:clamp(24px,2.6vw,36px)}.ed ul{list-style:none;display:flex;flex-direction:column;gap:6px;opacity:.92}.ed li:before{content:"— ";color:var(--em)}
+.wl2{max-width:760px}.wl2 h2{max-width:16ch}
+.fr{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.fr input{flex:1 1 220px;min-width:0;padding:14px;background:#100e11;border:1px solid #2a2622;color:var(--bn);font:400 16px Archivo,sans-serif}.fr input:focus{outline:1px solid var(--em)}.fr input[aria-invalid=true]{border-color:#c0391b}
+#fm{min-height:1.6em;margin-bottom:30px}#fm.ok{color:var(--bn)}#fm.er{color:#ffa57a}
+details{border-bottom:1px solid #2a2622;padding:16px 0}summary{font:600 16px Archivo,sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--em)}details[open] summary:after{content:"–"}details p{padding-top:10px;color:var(--dm);max-width:56ch;font-size:16px}
+@media(min-width:700px){.gg{grid-template-columns:repeat(2,1fr)}.gt:first-child{grid-column:1/-1}.eds{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.cg{grid-template-columns:repeat(4,1fr);gap:16px}}
 @media(min-width:1000px){.gg{grid-template-columns:repeat(3,1fr)}}
-#pn{position:fixed;inset:0;z-index:80;display:none;place-items:center}
-.pbk{position:absolute;inset:0;background:rgba(6,5,7,.88);backdrop-filter:blur(6px)}
-.pc{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(980px,94vw);max-height:92vh;background:#100e11;border:1px solid #2a2622}
-.pp{aspect-ratio:1;width:100%}.pi{padding:28px;overflow:auto;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.pi h3{font-size:clamp(30px,4vw,56px)}.st{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 8px}.sb{grid-column:1/3;height:3px;background:#2a2622}.sb i{display:block;height:100%;background:var(--em);transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:700px){.pc{grid-template-columns:1fr;overflow:auto}.pp{aspect-ratio:4/3}.pi{padding:20px}.pa{right:5vw;top:15vh;width:80vw;aspect-ratio:16/10}.pb{left:5vw;right:auto;bottom:38vh;width:28vw}.rt{left:5vw;width:90vw;bottom:12vh}.rt h2{font-size:12vw}}
-#lbx{position:fixed;inset:0;z-index:85;display:none;background:rgba(6,5,7,.94);flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:4vw}
-#lbx img{max-width:92vw;max-height:76vh;object-fit:contain;filter:contrast(1.08) saturate(.85) brightness(.9) sepia(.12)}
-#cta{height:120vh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 16px calc(7vh + 40px);gap:18px}
-#cta:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,7,9,.82),transparent 58%)}
-#cta>:not(.bar){position:relative;z-index:5}
-#cta h2{font-size:clamp(38px,11vw,170px)}
-.plat{display:flex;gap:18px;list-style:none}#wm{min-height:1.6em;color:var(--bn)}
+#pn,#tmod{position:fixed;inset:0;z-index:80;display:none;place-items:center}#tmod{z-index:82}
+.pbk{position:absolute;inset:0;background:rgba(6,5,7,.9);backdrop-filter:blur(6px)}
+.pc{position:relative;display:flex;flex-direction:column;width:min(600px,94vw);max-height:92vh;overflow:auto;background:#100e11;border:1px solid #2a2622}
+.pp{aspect-ratio:16/10;flex:none}.pp img{object-position:50% 25%}
+.pi{padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pi h3{font-size:clamp(26px,4vw,40px)}#pq{margin:0}#pl{max-width:60ch;font-size:16px}
+#ps{width:100%;display:flex;flex-direction:column;gap:12px;margin:8px 0}
+.st{display:flex;align-items:center;gap:12px}.st .hud:first-child{flex:0 0 96px}.sbar{flex:1;height:4px;background:#2a2622}.sbar i{display:block;height:100%;background:var(--em);transform-origin:0 50%;transform:scaleX(0)}.st b{flex:0 0 32px;text-align:right;font-weight:500;color:var(--bn)}
+.tw{position:relative;width:min(1080px,94vw);display:flex;flex-direction:column;gap:12px;align-items:flex-end}#tv{width:100%;aspect-ratio:16/9;background:#000;display:block}
+@media(max-width:699px){.pi{padding:20px}.pa{right:5vw;top:max(16vh,128px);width:80vw;aspect-ratio:16/10}.pb{left:5vw;right:auto;bottom:38vh;width:28vw}.rt{left:5vw;width:90vw;bottom:12vh}.gn{top:15vh}}
+#lbx{position:fixed;inset:0;z-index:85;display:none;background:rgba(6,5,7,.94);flex-direction:column;gap:14px;align-items:center;justify-content:center;padding:4vw;touch-action:pan-y}
+#lbx figure{display:flex;flex-direction:column;gap:10px;align-items:center}
+#lbx img{max-width:92vw;max-height:70vh;object-fit:contain;display:block;filter:contrast(1.08) saturate(.85) brightness(.9) sepia(.12)}
+.lbc{display:flex;gap:10px}
 #foot{padding:10vh 16px 40px;text-align:center;border-top:1px solid #1d1a1c}
-#foot b{display:block;font:400 clamp(40px,11.6vw,260px)/.9 'Archivo Black',Impact,sans-serif;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(236,228,214,.35);margin-bottom:24px}
-#foot p{max-width:60ch;margin:auto}
-@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}.ch,.rv{transform:none!important;opacity:1!important}#pre{display:none}#world{height:auto;overflow:visible}.reg{position:relative;height:100vh;visibility:visible!important}#rail{display:none}#hud{opacity:1}}
+#foot b{display:block;font:900 clamp(34px,10.4vw,230px)/1.05 Cinzel,serif;letter-spacing:.04em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(237,230,218,.4);margin-bottom:24px;white-space:nowrap;overflow:hidden}
+#foot p{max-width:62ch;margin:6px auto}
+.fail .ch,.fail .rv{transform:none;opacity:1}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}.ch,.rv{transform:none!important;opacity:1!important}#pre{display:none}#world,#story{height:auto;overflow:visible}.reg,.sty{position:relative;height:100vh;visibility:visible!important}#rail{display:none}#hud{opacity:1}.sh:after{display:none}}
+#heroes,#art,#ed,#wish,footer{background:#0a090b;position:relative;z-index:2}
 </style></head>
-<body>
-<div id="pre"><p class="hud">Emberfall · loading world</p><b id="pc" class="dsp">000</b><div id="pl"><i id="pbar"></i></div></div>
-<div id="cd"></div><div id="cr"></div>
-<canvas id="cv"></canvas><div id="fb"></div><canvas id="gcv"></canvas>
-<nav><a class="dsp" href="#hero">Emberfall</a><a class="hud" href="#cta">Wishlist</a></nav>
-<div id="hud"><div class="hc tl">ALT <b id="alt">—</b> m<br>HDG <b id="hdg">—</b>°</div><div class="hc tr" id="reg">—</div><div class="hc bl" id="crd">—</div><div class="hc br"><button id="snd" class="hud" aria-pressed="false">Sound: off</button></div></div>
-<main>
-<section id="hero"><i class="bar t"></i><i class="bar b"></i>
-<div id="tt"><p class="hud">A fictional action-RPG concept</p><h1 id="ttl" aria-label="Emberfall"></h1></div>
-<p class="sub hr">The sun is dying. Walk toward it.</p>
-<div class="bt hr"><a class="btn mag" href="#cta">Wishlist</a><a class="btn mag" href="#world">Fly the world</a></div>
-<div class="mq"><div class="mt"><span>Action RPG · Fictional concept · Ashen Coast · Ember Peaks · Drowned Vale ·</span></div></div>
-</section>
-<section id="world"><div id="rail"><i></i></div></section>
-<section id="chars"><div class="in"><p class="hud rv"><i data-n="3" style="font-style:normal">0</i> revealed · <i data-n="1" style="font-style:normal">0</i> sealed</p><h2 class="rv">Those who walked toward the sun</h2><div class="cg"></div></div></section>
-<section id="gal"><div class="in"><p class="hud rv">Key art · hover to disturb · click to enlarge</p><h2 class="rv">Key art</h2><div class="gg"></div></div></section>
-<section id="cta"><i class="bar t"></i><i class="bar b"></i><p class="hud">Fictional concept · platform labels are demo only</p><h2>Wishlist<br>Emberfall</h2><div class="bt"><button class="btn mag" id="wl">Wishlist now</button></div><p class="hud" id="wm"></p><ul class="hud plat"><li>PC</li><li>PS5</li><li>XBOX</li></ul></section>
-</main>
-<footer id="foot"><b>Emberfall</b><p class="hud">EMBERFALL is a fictional game concept made for a web design portfolio. No store page, release date or studio exists. Photographs are third-party stock images used for demonstration only.</p></footer>
-<div id="pn" role="dialog" aria-modal="true" aria-label="Hero profile"><div class="pbk"></div><div class="pc"><div class="ph pp"><img id="pim" alt=""></div><div class="pi"><p class="hud" id="pr"></p><h3 id="pnm"></h3><p id="pl"></p><div id="ps" class="st" style="display:block"></div><button class="btn" id="px">Close</button></div></div></div>
-<div id="lbx" role="dialog" aria-modal="true" aria-label="Key art"><img id="lim" alt=""><p class="hud" id="lcp"></p><button class="btn" id="lx">Close</button></div>
 
+<body>
+<div id="pre"><p class="hud">Emberfall · loading world</p><b id="pc" class="dsp">000</b><div id="pl0"><i id="pbar"></i></div></div>
+<div id="cd"></div><div id="cr"></div>
+<canvas id="cv"></canvas><canvas id="gcv"></canvas>
+<nav><a class="dsp" href="#hero">Emberfall</a><div class="nr"><button id="snd" class="hud" aria-pressed="false">Sound: off</button><a class="hud" href="#wish">Wishlist</a></div></nav>
+<div id="rl"><div id="rt0"><i id="rf"></i></div><button id="rcur" class="hud" aria-label="Sections">Hero ▾</button><div id="rn"></div></div>
+<div class="vt hud" aria-hidden="true">Emberfall · Action RPG · Coming 2027</div>
+<div id="hud"><div class="hc tl">ALT <b id="alt">—</b> m<br>HDG <b id="hdg">—</b>°</div><div class="hc bl" id="crd">—</div></div>
+<main>
+<section id="hero"><video id="hv" autoplay muted loop playsinline preload="auto"></video>
+<div id="hc"><div id="tt"><p class="hud">A fictional action-RPG concept</p><h1 id="ttl" aria-label="Emberfall"></h1></div>
+<p class="cm hr">Coming 2027</p>
+<div class="bt hr"><button class="btn mag" id="tr">Watch Trailer</button><a class="btn mag" href="#wish">Wishlist</a></div></div>
+<div class="sh hud">Scroll</div></section>
+<section id="cdn" class="op"><div class="cdi"><p class="hud">Launch countdown · 19 March 2027 · fictional</p><div class="cbs"><div class="cb"><b>000</b><span class="hud">Days</span></div><div class="cb"><b>00</b><span class="hud">Hours</span></div><div class="cb"><b>00</b><span class="hud">Min</span></div><div class="cb"><b>00</b><span class="hud">Sec</span></div></div><ul class="hud plat"><li>PC</li><li>PS5</li><li>XBOX</li><li>· demo labels</li></ul></div></section>
+<section id="story"></section>
+<section id="play" class="op"><div class="in"><p class="hud rv">How it plays</p><h2 class="rv">Three pillars</h2>
+<div class="tabs rv" role="tablist"></div>
+<div class="pg rv"><div class="pv"></div><div class="pt"><p class="hud" id="pgn"></p><h3 id="pgh"></h3><p id="pgd"></p><div class="chips" id="pgc"></div></div></div></div></section>
+<section id="world"><div id="rail"><i></i></div></section>
+<section id="heroes" class="op"><div class="in"><p class="hud rv"><i data-n="3">0</i> revealed · <i data-n="1">0</i> sealed</p><h2 class="rv">Those who walked toward the sun</h2><div class="cg"></div></div></section>
+<section id="art" class="op"><div class="in"><p class="hud rv">Key art · hover to disturb · tap to enlarge</p><h2 class="rv">Key art</h2><div class="gg"></div></div></section>
+<section id="ed" class="op"><div class="in"><p class="hud rv">Editions · demo</p><h2 class="rv">Choose your road</h2><div class="eds"></div><ul class="hud plat"><li>PC</li><li>PS5</li><li>XBOX</li><li>· demo labels</li></ul></div></section>
+<section id="wish" class="op"><div class="in wl2"><p class="hud rv">Wishlist · demo</p><h2 class="rv">Be there when the sun goes out</h2>
+<form id="wf" class="rv" novalidate><label class="hud" for="em">Email</label><div class="fr"><input id="em" type="email" placeholder="you@example.com" autocomplete="email"><button class="btn" type="submit">Join the list</button></div></form>
+<p class="hud" id="fm" role="status" aria-live="polite"></p>
+<div class="rv" id="faq"><details><summary>When does EMBERFALL release?</summary><p>In this concept, on 19 March 2027. EMBERFALL is fictional, so no real release exists.</p></details><details><summary>Which platforms?</summary><p>PC, PS5 and Xbox appear as demo labels. Nothing is in production.</p></details><details><summary>Is there co-op?</summary><p>The concept is single-player first, with optional drop-in co-op for one friend.</p></details><details><summary>Is there a demo?</summary><p>No playable demo exists. This site and the trailer are the whole concept.</p></details></div></div></section>
+</main>
+<footer id="foot" class="op"><b>Emberfall</b><p class="hud">EMBERFALL is a fictional concept created for portfolio purposes. No store page, release date or studio exists.</p><p class="hud">Credits: web design and build, portfolio demo. Video, key art and portraits supplied for this concept. Region photographs are third-party stock images used for demonstration only.</p></footer>
+<div id="tmod" role="dialog" aria-modal="true" aria-label="Trailer"><div class="pbk" id="tbk"></div><div class="tw"><video id="tv" controls playsinline preload="none"></video><button class="btn" id="tcl">Close ✕</button></div></div>
+<div id="pn" role="dialog" aria-modal="true" aria-label="Hero profile"><div class="pbk" id="pbk"></div><div class="pc" data-lenis-prevent><div class="ph pp"><img id="pim" alt=""></div><div class="pi"><p class="hud" id="pr"></p><h3 id="pnm"></h3><p class="q" id="pq"></p><p id="pl"></p><div id="ps"></div><button class="btn" id="px">Close</button></div></div></div>
+<div id="lbx" role="dialog" aria-modal="true" aria-label="Key art"><figure><img id="lim" alt=""><figcaption class="hud" id="lcp"></figcaption></figure><div class="lbc"><button class="btn" id="lp" aria-label="Previous">‹ Prev</button><button class="btn" id="lx">Close</button><button class="btn" id="ln" aria-label="Next">Next ›</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>setTimeout(function(){if(!window.__boot){var p=document.getElementById('pre');p&&p.remove();document.body.classList.add('fail');document.documentElement.style.overflow=''}},6000)</script>
 <script type="module">
+window.__boot=1;
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -125,18 +177,36 @@ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,FINE=matchMedia('
 gsap.registerPlugin(ScrollTrigger);
 let lenis=null;
 if(!RM&&window.Lenis){lenis=new Lenis({lerp:.09,wheelMultiplier:.95});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-const P={mA:'https://images.squarespace-cdn.com/content/v1/62c0b87f8f221664c137e082/1679615419421-NYD5EB0JEYCKVMZVAJLB/unsplash-image-aNxgi1XbJdY.jpg?format=2500w',mB:'https://images.squarespace-cdn.com/content/v1/682fe3a65ba89a50e10f4a68/1760118130584-KNV2HIO27KRDXROV2BEB/unsplash-image-1OnoErWBmRk.jpg?format=2500w',fA:'https://images.squarespace-cdn.com/content/v1/671fd40c451bf7642f898938/1763347224412-GJY7EA0VQVPZZDN45N3D/unsplash-image-BS-Uxe8wU5Y.jpg?format=2500w',fB:'https://images.squarespace-cdn.com/content/v1/62e432c30eb6770a0a3f024f/d7f97d5d-acf9-45f1-848c-e9cc653029d4/kyle-glenn-SrASYZZpyjw-unsplash.jpg?format=2500w',oA:'https://theopolisinstitute.com/wp-content/uploads/1996/09/tim-marshall-qKlD2QlK-CY-unsplash-1568x1045.jpg',oB:'https://images.squarespace-cdn.com/content/v1/62d238a9b37451614509bace/1749676799601-P16L6L96YTPDW8XXR553/unsplash-image-ncJKXaCp-3A.jpg?format=2500w',p1:'https://esteticalullaby.com/wp-content/uploads/2024/04/drew-hays-Kt8eGw8_S8Y-unsplash-scaled-e1713960553891-1536x1536.jpg',p2:'https://images.squarespace-cdn.com/content/v1/5dd48b254ce0926128ca6aaf/1574213199821-DUHYM2MT1443E0BSV04W/christian-holzinger-502231-unsplash.jpg',p3:'https://evaetlilit.com/wp-content/uploads/2022/02/mojtaba-mosayebzadeh-X3siEFqvWr0-unsplash-scaled.jpg'};
+const A={hero:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/hero-loop.mp4',trailer:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/trailer.mp4',key:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/keyart.jpg',kael:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/kael.jpg',sera:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/sera.jpg',maren:'https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/maren.jpg'};
+const P={key:A.key,kael:A.kael,sera:A.sera,maren:A.maren,mA:'https://images.squarespace-cdn.com/content/v1/62c0b87f8f221664c137e082/1679615419421-NYD5EB0JEYCKVMZVAJLB/unsplash-image-aNxgi1XbJdY.jpg?format=2500w',mB:'https://images.squarespace-cdn.com/content/v1/682fe3a65ba89a50e10f4a68/1760118130584-KNV2HIO27KRDXROV2BEB/unsplash-image-1OnoErWBmRk.jpg?format=2500w',fA:'https://images.squarespace-cdn.com/content/v1/671fd40c451bf7642f898938/1763347224412-GJY7EA0VQVPZZDN45N3D/unsplash-image-BS-Uxe8wU5Y.jpg?format=2500w',fB:'https://images.squarespace-cdn.com/content/v1/62e432c30eb6770a0a3f024f/d7f97d5d-acf9-45f1-848c-e9cc653029d4/kyle-glenn-SrASYZZpyjw-unsplash.jpg?format=2500w',oA:'https://theopolisinstitute.com/wp-content/uploads/1996/09/tim-marshall-qKlD2QlK-CY-unsplash-1568x1045.jpg',oB:'https://images.squarespace-cdn.com/content/v1/62d238a9b37451614509bace/1749676799601-P16L6L96YTPDW8XXR553/unsplash-image-ncJKXaCp-3A.jpg?format=2500w'};
+const hv=$('#hv');hv.muted=true;hv.loop=true;hv.playsInline=true;hv.poster=A.key;hv.src=A.hero;
+if(RM){const im=new Image();im.className='hvi';im.src=A.key;im.alt='';hv.replaceWith(im)}else hv.play().catch(()=>{});
 const ph=(k,c='',a='')=>`<div class="ph ${c}"><img src="${P[k]}" alt="${a}" loading="lazy" decoding="async" onerror="this.style.opacity=0"></div>`;
 const R=[{k:'Ashen Coast',a:'oA',b:'oB',c:'58.19°N',t:'Black sand, cold tide and the wrecks of a fleet that burned at anchor. The sea still smokes at dusk.'},{k:'Ember Peaks',a:'mA',b:'mB',c:'61.42°N',t:'Ridges lit from within. The last warm light on the continent lives up here, and so does whatever hunts by it.'},{k:'Drowned Vale',a:'fA',b:'fB',c:'62.07°N',t:'A forest sunk in fog. Nothing here has seen the sun in years, and it has learned to live without it.'}];
-const C=[{n:'Kael Riven',r:'Ashbound Warden',lv:42,i:'p1',l:'Sworn to a sun that no longer rises. He carries the last ember of the Fall and tells no one what it costs.',s:[['Vitality',78],['Strength',92],['Focus',54],['Resolve',70]]},{n:'Mara Voss',r:'Tidecaller',lv:38,i:'p2',l:'She reads the drowned coast like a letter. The tide tells her who is coming, and when.',s:[['Vitality',60],['Strength',48],['Focus',90],['Resolve',82]]},{n:'Thorne Ashgrove',r:'Gravewright',lv:45,i:'p3',l:'He buries what the fire leaves behind. Some of it does not stay buried.',s:[['Vitality',88],['Strength',74],['Focus',46],['Resolve',95]]}];
-const G6=[['mA','Ember Peaks — first light'],['fA','Drowned Vale — mist line'],['oA','Ashen Coast — low tide'],['mB','Ember Peaks — the long wall'],['fB','Drowned Vale — pines'],['oB','Ashen Coast — slow water']];
-$('#fb').innerHTML=ph('mA');
+const C=[{n:'Kael Riven',r:'Ashbound Warden',lv:42,i:'kael',q:'The sun owes us a morning.',l:'Once a sentinel of the Ashen Coast, Kael carries the last ember of the Fall in a cracked iron lantern. He walks toward the dying sun because everyone else has stopped.',s:[['Vitality',78],['Strength',92],['Focus',54],['Resolve',70]]},{n:'Sera Vane',r:'Ash Hunter',lv:38,i:'sera',q:'Fire leaves tracks. I follow them.',l:'A tracker of the Ashbound, Sera reads the burned land like a map. She hunts what the fire leaves behind and trusts no one who has not bled for the road.',s:[['Vitality',60],['Strength',58],['Focus',90],['Resolve',82]]},{n:'Mother Maren',r:'Forge-Keeper',lv:45,i:'maren',q:'Every blade remembers its fire.',l:'Keeper of the last forge in the Ember Peaks. Maren turns fallen embers into weapons and asks only one price: that you bring them home.',s:[['Vitality',88],['Strength',74],['Focus',46],['Resolve',95]]}];
+const GA=[['key','Key art — Emberfall'],['mA','Ember Peaks — first light'],['fA','Drowned Vale — mist line'],['oA','Ashen Coast — low tide'],['mB','Ember Peaks — the long wall'],['fB','Drowned Vale — pines'],['oB','Ashen Coast — slow water']];
+const SB=[['fA','A dead sun hangs over a burning world.'],['oB','Three regions. One road. No way back.'],['mB','Carry the last ember home.']];
+const PL=[['Explore','mA','Climb, glide and ride across a seamless dying world. Every ridge you can see is a ridge you can reach.',['Ember Glide','Ash Riding','Sun Shrines']],['Fight','oA','Stance-based combat against the Ashbound. Read the swing, break the guard, answer with fire.',['Dodge','Parry','Ember Arts']],['Forge','fB','Craft weapons from fallen embers. What you carry is what you have survived.',['Ember Forging','Rune Carving','Ash Alchemy']]];
+const ED=[['Standard','The full journey',['Full EMBERFALL campaign','Three regions to cross','Photo mode']],['Deluxe','For the long road',['Everything in Standard','Digital soundtrack','Ember Warden armour set']],['Collector','Keep the last ember',['Everything in Deluxe','Statue of the last ember','Printed world map','Steelbook case']]];
 $('#ttl').innerHTML=[...'EMBERFALL'].map(c=>`<span class="ch" aria-hidden="true">${c}</span>`).join('');
-$('.mt').innerHTML=Array(4).fill($('.mt').innerHTML).join('');
-$('#world').insertAdjacentHTML('afterbegin',R.map((r,i)=>`<div class="reg">${ph(r.a,'pa',r.k)}${ph(r.b,'pb',r.k)}<div class="rt"><p class="hud">Region 0${i+1} · ${r.c}</p><h2>${r.k}</h2><p>${r.t}</p></div></div>`).join(''));
+const words=t=>t.split(' ').map(w=>`<span class="wo"><span class="wi">${w}</span></span>`).join(' ');
+$('#story').innerHTML=SB.map((s,i)=>`<div class="sty">${ph(s[0])}<span class="sn" aria-hidden="true">0${i+1}</span><div class="sx"><p class="hud">Beat 0${i+1} / 03</p><p class="q">${words(s[1])}</p></div></div>`).join('');
+$('#world').insertAdjacentHTML('afterbegin',R.map((r,i)=>`<div class="reg"><span class="gn" aria-hidden="true">${r.k}</span>${ph(r.a,'pa',r.k)}${ph(r.b,'pb',r.k)}<div class="rt"><p class="hud">Region 0${i+1} · ${r.c}</p><h2>${r.k}</h2><p>${r.t}</p></div></div>`).join(''));
 $('.cg').innerHTML=C.map((c,i)=>`<button class="card rv" data-i="${i}" aria-label="Open ${c.n}">${ph(c.i,'',c.n)}<span class="ci"><span class="hud">${c.r}</span><b class="dsp">${c.n}</b><span class="hud">LVL <i data-n="${c.lv}">0</i> · HP <i data-n="${c.s[0][1]*12}">0</i></span></span></button>`).join('')+`<button class="card lk rv" data-i="3" aria-label="Sealed hero">${ph('oB')}<span class="ci"><span class="hud">Classified</span><b class="dsp">Unrevealed</b><span class="hud">Not yet shown</span></span></button>`;
-$('.gg').innerHTML=G6.map((g,i)=>`<figure class="gt rv" data-k="${g[0]}" data-c="${g[1]}">${ph(g[0],'',g[1])}<figcaption class="hud">Key art 0${i+1} · ${g[1]}</figcaption></figure>`).join('');
-$$('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=$(a.getAttribute('href'));lenis?lenis.scrollTo(t,{duration:1.4}):t.scrollIntoView()});
+$('.gg').innerHTML=GA.map((g,i)=>`<figure class="gt rv" data-i="${i}">${ph(g[0],'',g[1])}<figcaption class="hud">Key art 0${i+1} · ${g[1]}</figcaption></figure>`).join('');
+$('.eds').innerHTML=ED.map(e=>`<article class="ed rv"><p class="hud">Demo · concept only</p><h3>${e[0]}</h3><p>${e[1]}</p><ul>${e[2].map(f=>`<li>${f}</li>`).join('')}</ul><span class="hud">Price: to be announced</span></article>`).join('');
+$('.tabs').innerHTML=PL.map((p,i)=>`<button class="tab" role="tab" data-i="${i}">${p[0]}</button>`).join('');
+$('.pv').innerHTML=PL.map(p=>ph(p[1],'pvi',p[0])).join('');
+const RS=[['hero','Hero'],['story','Story'],['play','Gameplay'],['world','World'],['heroes','Heroes'],['art','Key Art'],['ed','Editions'],['wish','Wishlist']];
+$('#rn').innerHTML=RS.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('');
+/* ---------- navigation ---------- */
+const PIN={};
+const go=id=>{const el=$('#'+id);if(!el)return;const y=id==='hero'?0:PIN[id]?PIN[id].start:el.getBoundingClientRect().top+scrollY;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo(0,y)};
+$$('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.getAttribute('href').slice(1))});
+const SEC=['hero','cdn','story','play','world','heroes','art','ed','wish','foot'].map(i=>$('#'+i)),MAP=[0,0,1,2,3,4,5,6,7,7],RA=$$('#rn a');
+function rail(){const h=document.documentElement.scrollHeight-innerHeight;$('#rf').style.transform=`scaleX(${h>0?clamp(scrollY/h,0,1):0})`;let a=0;SEC.forEach((e,i)=>{if(e.getBoundingClientRect().top<=innerHeight*.5)a=i});RA.forEach((e,i)=>e.classList.toggle('on',i===MAP[a]));$('#rcur').textContent=RS[MAP[a]][1]+' ▾'}
+$('#rcur').onclick=e=>{e.stopPropagation();$('#rl').classList.toggle('ropen')};document.addEventListener('click',()=>$('#rl').classList.remove('ropen'));addEventListener('scroll',rail,{passive:true});addEventListener('resize',rail);rail();
+const lock=on=>{document.documentElement.style.overflow=on?'hidden':'';lenis&&(on?lenis.stop():lenis.start())};
 /* ---------- GLSL ---------- */
 const NZ=`uniform int uO;
 vec3 m289(vec3 x){return x-floor(x*(1./289.))*289.;}vec2 m289(vec2 x){return x-floor(x*(1./289.))*289.;}vec3 pm(vec3 x){return m289(((x*34.)+1.)*x);}
@@ -147,14 +217,14 @@ float rdg(vec2 p){float a=.5,s=0.,w=1.;for(int i=0;i<6;i++){if(i>=uO)break;float
 float px(float z){return sin(z*.012)*34.+sin(z*.031+1.)*10.;}
 float H(vec2 p){float m=smoothstep(14.,90.,abs(p.x-px(p.y)));float c=fbm(p*.02)*2.5;if(m<.002)return c;float k=.35+.65*smoothstep(-.3,.4,sn(p*.004));return mix(c,rdg(p*.0065)*95.*k+fbm(p*.03)*5.,m);}`;
 const SKY=`uniform vec3 uSun;
-vec3 skyB(vec3 d){float h=clamp(d.y,0.,1.);float e=clamp(uSun.y*2.5+.2,0.,1.);vec3 hor=mix(vec3(.78,.27,.08),vec3(.55,.68,.85),e*e);vec3 zen=mix(vec3(.01,.075,.13),vec3(.08,.24,.45),e);vec3 c=mix(hor,zen,pow(h,.42));float mu=max(dot(d,uSun),0.);return c+vec3(1.,.5,.2)*pow(mu,5.)*.32+vec3(1.,.66,.36)*pow(mu,48.)*.65;}
+vec3 skyB(vec3 d){float h=clamp(d.y,0.,1.);float e=clamp(uSun.y*2.5+.2,0.,1.);vec3 hor=mix(vec3(.62,.22,.07),vec3(.3,.38,.52),e*e);vec3 zen=mix(vec3(.012,.05,.1),vec3(.06,.18,.36),e);vec3 c=mix(hor,zen,pow(h,.42));float mu=max(dot(d,uSun),0.);return c+vec3(1.,.5,.2)*pow(mu,5.)*.34+vec3(1.,.66,.36)*pow(mu,48.)*.6;}
 vec3 sky(vec3 d){float mu=max(dot(d,uSun),0.);return skyB(d)+vec3(1.,.86,.62)*smoothstep(.9996,.99985,mu)*9.;}`;
 const SKYF=`varying vec3 vD;uniform float uT;uniform int uS;
 float cf(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*sn(p);p=RT*p*2.1;a*=.5;}return s;}
 void main(){vec3 d=normalize(vD);vec3 c=sky(d);
 if(d.y>.015){float y0=140.,y1=260.;float t0=(y0-cameraPosition.y)/d.y,t1=(y1-cameraPosition.y)/d.y;float st=(t1-t0)/float(uS);float T=1.;vec3 acc=vec3(0.);vec3 p=cameraPosition+d*t0;
 for(int i=0;i<28;i++){if(i>=uS||T<.02)break;float hh=(p.y-y0)/(y1-y0);vec2 q=p.xz*.0042+vec2(uT*.004,0.);float den=(cf(q)*1.5-.28)*smoothstep(0.,.25,hh)*(1.-smoothstep(.55,1.,hh));
-if(den>0.){float dl=cf((p.xz+uSun.xz*26.)*.0042+vec2(uT*.004,0.))*1.5-.28;float sh=exp(-max(dl,0.)*3.5);vec3 lc=mix(vec3(.14,.22,.3),vec3(.95,.5,.26)*.95,sh);float a=1.-exp(-den*st*.06);acc+=T*a*lc;T*=1.-a;}
+if(den>0.){float dl=cf((p.xz+uSun.xz*26.)*.0042+vec2(uT*.004,0.))*1.5-.28;float sh=exp(-max(dl,0.)*3.5);vec3 lc=mix(vec3(.16,.24,.32),vec3(1.,.55,.28)*1.1,sh);float a=1.-exp(-den*st*.06);acc+=T*a*lc;T*=1.-a;}
 p+=d*st;}
 c=mix(c,c*T+acc,smoothstep(.015,.14,d.y));}
 gl_FragColor=vec4(c,1.);}`;
@@ -164,12 +234,12 @@ void main(){vec3 V=cameraPosition-vW;float dist=length(V);V/=dist;vec2 p=vW.xz;f
 float h=H(p),hx=H(p+vec2(e,0.)),hz=H(p+vec2(0.,e));vec3 n=normalize(vec3(h-hx,e,h-hz));
 n=normalize(n+vec3(sn(p*.7),0.,sn(p*.7+7.))*.22*(1.-smoothstep(40.,220.,dist)));
 float sl=1.-n.y;vec3 al=mix(vec3(.035,.04,.05),vec3(.2,.2,.22),clamp(h/70.+.25*sn(p*.3)+.15*sn(p*1.3),0.,1.));
-al*=1.-sl*.5;al=mix(al,vec3(.30,.30,.32),smoothstep(55.,85.,h)*clamp(1.-sl*2.,0.,1.));al=mix(al,vec3(.12,.09,.07),1.-smoothstep(0.,8.,h));
+al*=1.-sl*.5;al=mix(al,vec3(.26,.26,.28),smoothstep(55.,85.,h)*clamp(1.-sl*2.,0.,1.));al=mix(al,vec3(.12,.09,.07),1.-smoothstep(0.,8.,h));
 float l=max(dot(n,uSun),0.);vec3 sc=mix(vec3(1.,.42,.16),vec3(1.,.8,.6),clamp(uSun.y*2.,0.,1.))*1.85;
-vec3 col=al*(vec3(.028,.068,.095)*2.7*(.6+.4*n.y)+sc*l)+pow(1.-max(dot(n,V),0.),3.)*sc*.12*l;
-float cr=pow(1.-abs(sn(p*.045+vec2(0.,uT*.02))),30.)*(1.-smoothstep(0.,14.,h));col+=vec3(1.,.16,.02)*cr*.22*(1.-smoothstep(110.,360.,dist));
+vec3 col=al*(vec3(.03,.06,.085)*2.2*(.6+.4*n.y)+sc*l)+pow(1.-max(dot(n,V),0.),3.)*sc*.12*l;
+float cr=pow(1.-abs(sn(p*.045+vec2(0.,uT*.02))),34.)*(1.-smoothstep(0.,25.,h));col+=vec3(.6,.1,.03)*cr*.14*(1.-smoothstep(150.,500.,dist));
 float f=1.-exp(-uFog*dist*(.35+.65*exp(-max(vW.y,0.)*.018)));vec3 dir=-V;
-col=mix(col,skyB(normalize(vec3(dir.x,.04,dir.z)))*vec3(.58,.62,.7),clamp(f,0.,1.));gl_FragColor=vec4(col,1.);}`;
+col=mix(col,skyB(normalize(vec3(dir.x,.04,dir.z)))*vec3(.42,.48,.6),clamp(f,0.,1.));gl_FragColor=vec4(col,1.);}`;
 const EV=`attribute vec4 aS;uniform float uT,uPx,uWind;uniform vec3 uC;varying float vA;
 void main(){vec3 p=vec3((aS.x-.5)*120.,mod(aS.y*50.+uT*(1.6+aS.w*2.4),50.),-aS.z*130.+10.);p.x+=sin(uT*.5+aS.w*40.)*4.+uWind*p.y*.1;p.z+=cos(uT*.4+aS.x*30.)*3.;
 vec4 mv=viewMatrix*vec4(p+vec3(uC.x,uC.y-12.,uC.z),1.);gl_PointSize=clamp(uPx*(2.+aS.w*3.)*(70./max(-mv.z,1.)),1.,28.);
@@ -180,23 +250,24 @@ float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 c=vUv-.5;float ca=dot(c,c)*.0026+uTr*.012;
 vec3 col=vec3(texture2D(tDiffuse,vUv+c*ca).r,texture2D(tDiffuse,vUv).g,texture2D(tDiffuse,vUv-c*ca).b);
 float l=dot(col,vec3(.2126,.7152,.0722));
-col=col*mix(vec3(1.),mix(vec3(1.),vec3(1.1,.97,.84),uWarm),smoothstep(.25,.9,l))+vec3(.008,.055,.07)*uTeal*(1.-smoothstep(0.,.45,l));
-col=mix(vec3(l),col,1.18);col=(col-.5)*1.12+.5;
+col=col*mix(vec3(1.),mix(vec3(1.),vec3(1.1,.97,.84),uWarm),smoothstep(.25,.9,l))+vec3(.01,.05,.06)*uTeal*(1.-smoothstep(0.,.45,l));
+col=mix(vec3(l),col,1.22);col=(col-.5)*1.13+.485;
 col+=(hs(vUv*vec2(960.,540.)+floor(uTm*24.)*7.3)-.5)*(.05+uTr*.1);
-col*=1.-smoothstep(.35,.95,length(c*vec2(1.,.9)))*.72;gl_FragColor=vec4(col,1.);}`;
+col*=1.-smoothstep(.35,.95,length(c*vec2(1.,.9)))*.65;gl_FragColor=vec4(col,1.);}`;
 /* ---------- scene ---------- */
-const U={uO:{value:6},uS:{value:16},uSun:{value:new THREE.Vector3(0,.07,-1)},uT:{value:0},uFog:{value:.0042},tr:{value:0},teal:{value:1},warm:{value:.8}};
-const KF=[[0,.18,.075,.0042,1,.75],[.12,.1,.06,.0040,1,.8],[.245,-.55,.17,.0056,1.5,.3],[.49,.08,.1,.0033,1,1],[.735,.55,.04,.0071,1.7,.5],[1,-.05,.006,.0037,1.1,1.1]];
+const U={uO:{value:6},uS:{value:16},uSun:{value:new THREE.Vector3(0,.07,-1)},uT:{value:0},uFog:{value:.0058},tr:{value:0},teal:{value:1},warm:{value:.8}};
+const KF=[[0,.1,.06,.0030,1,.8],[.167,-.55,.17,.0042,1.5,.3],[.5,.08,.1,.0025,1,1],[.833,.55,.04,.0053,1.7,.5],[1,-.05,.006,.0028,1.1,1.1]];
 const kf=T=>{let i=0;while(i<KF.length-2&&T>KF[i+1][0])i++;const a=KF[i],b=KF[i+1],k=clamp((T-a[0])/(b[0]-a[0]),0,1),s=k*k*(3-2*k);return a.map((v,j)=>v+(b[j]-v)*s)};
 const pxj=z=>Math.sin(z*.012)*34+Math.sin(z*.031+1)*10;
-const prog={h:0,w:0,c:0};let Tt=0;const setT=()=>{Tt=.12*prog.h+.74*prog.w+.14*prog.c};
+const prog={h:0,w:0};let Tt=0;const setT=()=>{Tt=prog.w};
+const TR={on:0,v:0};
 const vs=new Set();let ready=false;
 const Q=[{pr:2,seg:[220,360],o:6,st:28,bl:1},{pr:1.5,seg:[160,260],o:5,st:16,bl:1},{pr:1.25,seg:[110,180],o:4,st:10,bl:0}];
 let GL=null;
-try{GL=initGL()}catch(e){console.warn(e);document.body.classList.add('nogl')}
+try{GL=initGL()}catch(e){console.warn(e);document.body.classList.add('nogl');$('#world').style.background=`url(${A.key}) center/cover`}
 function initGL(){
 const cv=$('#cv'),rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=0.97;rd.outputColorSpace=THREE.SRGBColorSpace;
+rd.toneMapping=THREE.ACESFilmicToneMapping;rd.toneMappingExposure=.92;rd.outputColorSpace=THREE.SRGBColorSpace;
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(52,1,1,2200);
 const sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),new THREE.ShaderMaterial({uniforms:{uO:U.uO,uS:U.uS,uSun:U.uSun,uT:U.uT},side:THREE.BackSide,depthTest:false,depthWrite:false,vertexShader:`varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,fragmentShader:NZ+SKY+SKYF}));
 sky.frustumCulled=false;sky.renderOrder=-10;sc.add(sky);
@@ -209,18 +280,17 @@ const em=new THREE.Points(eg,new THREE.ShaderMaterial({uniforms:EU,vertexShader:
 const rt=new THREE.WebGLRenderTarget(2,2,{type:THREE.HalfFloatType,samples:PH?0:4}),co=new EffectComposer(rd,rt);
 co.addPass(new RenderPass(sc,cam));const bl=new UnrealBloomPass(new THREE.Vector2(2,2),.45,.6,.85);co.addPass(bl);co.addPass(new OutputPass());
 const gm=new THREE.ShaderMaterial({uniforms:{tDiffuse:{value:null},uTm:{value:0},uTr:U.tr,uTeal:U.teal,uWarm:U.warm},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:GRADE});
-const gp=new ShaderPass(gm);co.addPass(gp);
+co.addPass(new ShaderPass(gm));
 let q=PH?1:0,pr=1;
 const applyQ=i=>{q=i;const c=Q[i];pr=Math.min(devicePixelRatio,c.pr);rd.setPixelRatio(pr);ter.geometry.dispose();ter.geometry=mk(c.seg);U.uO.value=c.o;U.uS.value=c.st;bl.enabled=!!c.bl;EU.uPx.value=pr*(PH?.8:1);rs()};
 const rs=()=>{const w=innerWidth,h=innerHeight;rd.setSize(w,h,false);co.setPixelRatio(pr);co.setSize(w,h);cam.aspect=w/h;cam.fov=w/h<1?72:52;cam.updateProjectionMatrix();bl.resolution.set(w,h)};
 let time=0,T=0,mx=0,my=0,sx=0,sy=0,yaw=0,pit=0,yv=0,pv=0,dr=0,lx=0,ly=0,fs=0,fc=0,hf=0,lsy=scrollY,wind=0;
-const RN=[['Ashen Coast','R-01'],['Ember Peaks','R-02'],['Drowned Vale','R-03']];
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(dr){yv-=(e.clientX-lx)*.0003;pv-=(e.clientY-ly)*.0002;lx=e.clientX;ly=e.clientY}});
-addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!vs.has('hero')||e.target.closest('a,button,nav'))return;dr=1;lx=e.clientX;ly=e.clientY});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||TR.on||!vs.has('hero')||e.target.closest('a,button,nav,#rl'))return;dr=1;lx=e.clientX;ly=e.clientY});
 addEventListener('pointerup',()=>dr=0);
-function frame(_,dtm){
- const dt=Math.min((dtm||16)/1000,.1);if(document.hidden||!vs.size)return;
- time+=dt;T+=(Tt-T)*(1-Math.exp(-dt*3.2));
+function frame(_,dtm,f){
+ const dt=Math.min((dtm||16)/1000,.1);if(document.hidden||(!vs.size&&!f))return;
+ time+=dt;T+=((TR.on?TR.v:Tt)-T)*(1-Math.exp(-dt*3.2));
  sx+=(mx-sx)*.05;sy+=(my-sy)*.05;yaw+=yv;pit+=pv;yv*=.9;pv*=.9;if(!dr){yaw*=.97;pit*=.97}yaw=clamp(yaw,-.9,.9);pit=clamp(pit,-.3,.3);
  const z=40-T*380-(1-Math.exp(-time*.06))*14-Math.sin(time*.3)*.8,y=16+Math.sin(time*.5)*.4;
  cam.position.set(pxj(z)+sx*2.2,y-sy*1.2,z);cam.lookAt(pxj(z-40),y-6,z-40);cam.rotateY(yaw);cam.rotateX(-pit);
@@ -229,62 +299,82 @@ function frame(_,dtm){
  wind+=((scrollY-lsy)*.02-wind)*.1;lsy=scrollY;EU.uWind.value=clamp(wind,-4,4);
  co.render();
  $('#tt').style.transform=`translate3d(${-yaw*140}px,${pit*90}px,0)`;
- if(++hf%6===0){const w=(T-.12)/.74;$('#hud').style.opacity=ready&&vs.size?1:0;
+ if(++hf%6===0){$('#hud').style.opacity=ready&&vs.size?1:0;
   $('#alt').textContent=Math.round(2140+T*1380+Math.sin(time*.5)*6).toLocaleString('en-US');
-  $('#hdg').textContent=String(Math.round((360+355+Math.atan2(pxj(z-40)-pxj(z),40)*57.3-yaw*57.3)%360)).padStart(3,'0');
-  $('#crd').innerHTML=`N ${(61.42-T*1.9).toFixed(3)}° E ${(8.17+T*2.4+yaw*.2).toFixed(3)}°<br>Progress ${(T*100).toFixed(1)}%`;
-  $('#reg').textContent=T<.12?'The long dusk':T>.86?'The last light':RN[Math.min(2,Math.floor(w*3))].join(' · ')}
+  $('#hdg').textContent=String(Math.round((715+Math.atan2(pxj(z-40)-pxj(z),40)*57.3-yaw*57.3)%360)).padStart(3,'0');
+  $('#crd').innerHTML=`N ${(61.42-T*1.9).toFixed(3)}° E ${(8.17+T*2.4+yaw*.2).toFixed(3)}°<br>Progress ${(T*100).toFixed(1)}%`}
  if(!RM&&ready){fs+=dt;if(++fc>=90){if(fs/fc>.024&&q<2)applyQ(q+1);fs=fc=0}}
 }
-addEventListener('resize',()=>{rs();if(RM)frame(0,16)});
-applyQ(q);frame(0,16);
-if(RM){vs.add('hero');frame(0,16)}else gsap.ticker.add(frame);
-return {ready:()=>{ready=true;if(RM)frame(0,16)}};
+addEventListener('resize',()=>{rs();if(RM)frame(0,16,1)});
+applyQ(q);frame(0,16,1);
+if(RM){frame(0,16,1)}else gsap.ticker.add(frame);
+return {ready:()=>{ready=true;if(RM)frame(0,16,1)}};
 }
 /* ---------- visibility ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vs.add(e.target.id):vs.delete(e.target.id)),{rootMargin:'10% 0px'});
-['hero','world','cta'].forEach(i=>io.observe($('#'+i)));
+['world'].forEach(i=>io.observe($('#'+i)));
 /* ---------- scroll choreography ---------- */
-let cur=-1;const rail=$('#rail i');
+let cur=-1;const rl=$('#rail i');
 const dissolve=()=>{if(!RM)gsap.fromTo(U.tr,{value:1},{value:0,duration:1.3,ease:'power2.out',overwrite:true})};
-function regionCheck(p){const i=Math.min(2,Math.floor(p*3));if(i!==cur){if(cur>=0)dissolve();cur=i}}
 if(!RM){
- ScrollTrigger.create({trigger:'#hero',start:'top top',end:'bottom top',onUpdate:s=>{prog.h=s.progress;setT()}});
- const wt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#world',start:'top top',end:()=>'+='+innerHeight*4,pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true,onUpdate:s=>{prog.w=s.progress;setT();regionCheck(s.progress);rail.style.transform=`scaleX(${s.progress})`}}});
+  gsap.to('#hc',{y:-70,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'75% top',scrub:true}});
+ const sty=$$('.sty'),stl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#story',start:'top top',end:()=>'+='+innerHeight*3,pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true}});
+ PIN.story=stl.scrollTrigger;
+ sty.forEach((b,i)=>{stl.fromTo(b,{autoAlpha:0},{autoAlpha:1,duration:.15},i)
+  .fromTo(b.querySelector('img'),{scale:1.15},{scale:1,duration:1},i)
+  .fromTo(b.querySelectorAll('.wi'),{yPercent:115},{yPercent:0,duration:.25,stagger:.03,ease:'power3.out'},i+.05);
+  if(i<2)stl.to(b,{autoAlpha:0,duration:.15},i+.85)});
+ const wt=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#world',start:'top top',end:()=>'+='+innerHeight*3.6,pin:true,scrub:.5,anticipatePin:1,invalidateOnRefresh:true,onUpdate:s=>{prog.w=s.progress;setT();const i=Math.min(2,Math.floor(s.progress*3));if(i!==cur){if(cur>=0)dissolve();cur=i}rl.style.transform=`scaleX(${s.progress})`}}});
+ PIN.world=wt.scrollTrigger;
  $$('.reg').forEach((r,i)=>{const pa=r.querySelector('.pa'),pb=r.querySelector('.pb'),tx=r.querySelector('.rt');
-  wt.fromTo(r,{autoAlpha:0},{autoAlpha:1,duration:.18},i)
-   .fromTo([pa,pb],{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.3,stagger:.06,ease:'power2.out'},i)
-   .fromTo(tx,{y:40,opacity:0},{y:0,opacity:1,duration:.25,ease:'power2.out'},i+.08)
-   .fromTo(pa,{yPercent:6},{yPercent:-6,duration:1},i).fromTo(pb,{yPercent:12},{yPercent:-12,duration:1},i);
-  if(i<2)wt.to(r,{autoAlpha:0,duration:.18},i+.82)});
- ScrollTrigger.create({trigger:'#cta',start:'top bottom',end:'top top',onUpdate:s=>{prog.c=s.progress;setT()}});
- gsap.to('.mt',{xPercent:-25,repeat:-1,duration:26,ease:'none'});
- ScrollTrigger.batch('.rv',{start:'top 88%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,stagger:.1,ease:'power3.out'})});
+  wt.fromTo(r,{autoAlpha:0},{autoAlpha:1,duration:.15},i)
+   .fromTo([pa,pb],{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.15,stagger:.03,ease:'power2.out'},i)
+   .fromTo(tx,{y:30,opacity:0},{y:0,opacity:1,duration:.15,ease:'power2.out'},i+.03)
+   .fromTo(pa,{yPercent:3},{yPercent:-3,duration:1},i).fromTo(r.querySelector('.gn'),{xPercent:-5},{xPercent:5,duration:1},i).fromTo(pb,{yPercent:6},{yPercent:-6,duration:1},i);
+  if(i<2)wt.to(r,{autoAlpha:0,duration:.15},i+.85)});
+ ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{opacity:1,y:0,duration:1,stagger:.1,ease:'power3.out'})});
+ gsap.utils.toArray('.cb').forEach((b,i)=>gsap.from(b,{y:30,opacity:0,duration:.9,delay:i*.08,ease:'power3.out',scrollTrigger:{trigger:'#cdn',start:'top 85%',once:true}}));
+ gsap.fromTo('.pv',{yPercent:6},{yPercent:-6,ease:'none',scrollTrigger:{trigger:'#play',start:'top bottom',end:'bottom top',scrub:true}});
 }
 $$('i[data-n]').forEach(e=>{const v=+e.dataset.n,o={v:0};if(RM){e.textContent=v;return}ScrollTrigger.create({trigger:e,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v,duration:1.6,ease:'power2.out',onUpdate:()=>e.textContent=Math.round(o.v)})})});
-/* ---------- characters ---------- */
-const pn=$('#pn');let modal=0;
-function openP(i){const c=C[i];$('#pim').src=P[c.i];$('#pim').alt=c.n;$('#pr').textContent=`${c.r} · LVL ${c.lv}`;$('#pnm').textContent=c.n;$('#pl').textContent=c.l;
- $('#ps').innerHTML=c.s.map(s=>`<div class="st"><span class="hud">${s[0]}</span><span class="hud">${s[1]}</span><div class="sb"><i></i></div></div>`).join('');
- pn.style.display='grid';modal=1;lenis&&lenis.stop();
- if(RM){$$('.sb i').forEach((b,j)=>b.style.transform=`scaleX(${c.s[j][1]/100})`)}else{
+/* ---------- countdown ---------- */
+const TG=new Date(2027,2,19,0,0,0).getTime(),cbs=$$('.cb b');
+const tick=()=>{const d=Math.max(0,TG-Date.now()),v=[Math.floor(d/864e5),Math.floor(d/36e5)%24,Math.floor(d/6e4)%60,Math.floor(d/1e3)%60];cbs.forEach((e,i)=>e.textContent=String(v[i]).padStart(i?2:3,'0'))};
+tick();setInterval(tick,1000);
+/* ---------- gameplay tabs ---------- */
+const tabs=$$('.tab'),pvi=$$('.pvi');let zi=1;
+function setTab(i,first){tabs.forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)});const p=PL[i];
+ pvi.forEach((v,j)=>{if(j===i){v.style.zIndex=++zi;if(first||RM)v.style.clipPath='none';else gsap.fromTo(v,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.8,ease:'power3.inOut'})}});
+ $('#pgn').textContent=`Pillar 0${i+1} / 03`;$('#pgh').textContent=p[0];$('#pgd').textContent=p[2];$('#pgc').innerHTML=p[3].map(c=>`<span>${c}</span>`).join('');
+ if(!first&&!RM)gsap.fromTo('.pt>*',{y:22,opacity:0},{y:0,opacity:1,duration:.7,stagger:.07,ease:'power3.out'})}
+tabs.forEach(t=>t.onclick=()=>setTab(+t.dataset.i));setTab(0,true);
+/* ---------- heroes panel ---------- */
+const pn=$('#pn');let modal=0,lbi=0;
+function openP(i){const c=C[i];$('#pim').src=P[c.i];$('#pim').alt=c.n;$('#pr').textContent=`${c.r} · LVL ${c.lv}`;$('#pnm').textContent=c.n;$('#pl').textContent=c.l;$('#pq').textContent=`“${c.q}”`;
+ $('#ps').innerHTML=c.s.map(s=>`<div class="st"><span class="hud">${s[0]}</span><div class="sbar"><i></i></div><b class="hud">${s[1]}</b></div>`).join('');
+ pn.style.display='grid';modal=1;lock(1);pn.querySelector('.pc').scrollTop=0;
+ if(RM)$$('.sbar i').forEach((b,j)=>b.style.transform=`scaleX(${c.s[j][1]/100})`);else{
  gsap.fromTo('.pbk',{opacity:0},{opacity:1,duration:.4});
  gsap.fromTo('.pp',{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:1,ease:'power4.inOut'});
  gsap.fromTo('.pp img',{scale:1.25},{scale:1,duration:1.4,ease:'power3.out'});
- gsap.fromTo('.pi>*',{y:24,opacity:0},{y:0,opacity:1,stagger:.07,duration:.8,delay:.25,ease:'power3.out'});
- $$('.sb i').forEach((b,j)=>gsap.fromTo(b,{scaleX:0},{scaleX:c.s[j][1]/100,duration:1.1,delay:.6+j*.08,ease:'power3.out'}))}
+ gsap.fromTo('#pr,#pnm,#pq,#pl,#px',{y:24,opacity:0},{y:0,opacity:1,stagger:.07,duration:.8,delay:.25,ease:'power3.out'});
+ $$('.sbar i').forEach((b,j)=>gsap.fromTo(b,{scaleX:0},{scaleX:c.s[j][1]/100,duration:1.1,delay:.6+j*.08,ease:'power3.out'}))}
  $('#px').focus()}
-function closeAll(){if(!modal)return;modal=0;const ids=['#pn','#lbx'];ids.forEach(s=>{const el=$(s);if(el.style.display!=='none'&&el.style.display!==''){gsap.to(el,{opacity:0,duration:.3,onComplete:()=>{el.style.display='none';el.style.opacity=1}})}});lenis&&lenis.start()}
+function closeAll(){if(!modal)return;modal=0;['#pn','#lbx','#tmod'].forEach(s=>{const el=$(s);if(el.style.display&&el.style.display!=='none'){if(RM){el.style.display='none'}else gsap.to(el,{opacity:0,duration:.3,onComplete:()=>{el.style.display='none';el.style.opacity=1}})}});tv.pause();if(!RM)hv.play().catch(()=>{});lock(0)}
 $$('.card').forEach(c=>{const i=+c.dataset.i,im=c.querySelector('img');
  c.onclick=()=>{if(i===3)gsap.fromTo(c,{x:-8},{x:0,duration:.6,ease:'elastic.out(1,.3)'});else openP(i)};
  if(FINE&&!RM&&i<3){c.onpointermove=e=>{const r=c.getBoundingClientRect();gsap.to(im,{x:-((e.clientX-r.left)/r.width-.5)*18,y:-((e.clientY-r.top)/r.height-.5)*18,scale:1.1,duration:.6})};c.onpointerleave=()=>gsap.to(im,{x:0,y:0,scale:1,duration:.8})}});
-$('#px').onclick=closeAll;$('.pbk').onclick=closeAll;
+$('#px').onclick=closeAll;$('#pbk').onclick=closeAll;
 /* ---------- lightbox ---------- */
-$$('.gt').forEach(g=>g.onclick=()=>{$('#lim').src=P[g.dataset.k];$('#lim').alt=g.dataset.c;$('#lcp').textContent=g.dataset.c;$('#lbx').style.display='flex';modal=1;lenis&&lenis.stop();
- if(!RM)gsap.fromTo('#lim',{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:.9,ease:'power3.inOut'});$('#lx').focus()});
-$('#lx').onclick=closeAll;addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+const lb=$('#lbx');
+function showLb(i,dir){lbi=(i+GA.length)%GA.length;const g=GA[lbi];$('#lim').src=P[g[0]];$('#lim').alt=g[1];$('#lcp').textContent=`Key art 0${lbi+1} · ${g[1]}`;
+ if(!RM)gsap.fromTo('#lim',{clipPath:dir<0?'inset(0 0 0 100%)':'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0%)',duration:.7,ease:'power3.inOut'})}
+$$('.gt').forEach(g=>g.onclick=()=>{lb.style.display='flex';modal=1;lock(1);showLb(+g.dataset.i,1);$('#lx').focus()});
+$('#lp').onclick=()=>showLb(lbi-1,-1);$('#ln').onclick=()=>showLb(lbi+1,1);$('#lx').onclick=closeAll;
+let sx0=0;lb.onpointerdown=e=>sx0=e.clientX;lb.onpointerup=e=>{const d=e.clientX-sx0;if(Math.abs(d)>50)showLb(lbi+(d<0?1:-1),d<0?1:-1);else if(e.target===lb)closeAll()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if(lb.style.display==='flex'){if(e.key==='ArrowRight')showLb(lbi+1,1);if(e.key==='ArrowLeft')showLb(lbi-1,-1)}});
 /* ---------- gallery WebGL displacement ---------- */
-if(GL&&FINE&&!RM){let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;try{initGal()}catch(e){console.warn(e)}}},{rootMargin:'700px 0px'}).observe($('#gal'))}
+if(GL&&FINE&&!RM){let started=false;new IntersectionObserver(es=>{if(es[0].isIntersecting&&!started){started=true;try{initGal()}catch(e){console.warn(e)}}},{rootMargin:'700px 0px'}).observe($('#art'))}
 function initGal(){
  const cv=$('#gcv'),r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight,false);
  const sc=new THREE.Scene(),cm=new THREE.OrthographicCamera(0,innerWidth,0,innerHeight,-1,1),geo=new THREE.PlaneGeometry(1,1),ms=[];let gv=false;
@@ -297,21 +387,29 @@ function initGal(){
  gl_FragColor=vec4(col,1.);
  #include <colorspace_fragment>
  }`;
- $$('.gt').forEach(el=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const tx=new THREE.Texture(im);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;tx.needsUpdate=true;
+ $$('.gt').forEach(el=>{const box=el.querySelector('.ph'),im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const tx=new THREE.Texture(im);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;tx.needsUpdate=true;
   const m=new THREE.Mesh(geo,new THREE.ShaderMaterial({side:THREE.DoubleSide,vertexShader:vsh,fragmentShader:fsh,uniforms:{t:{value:tx},uR:{value:new THREE.Vector2(1,1)},uI:{value:new THREE.Vector2(im.naturalWidth,im.naturalHeight)},uM:{value:new THREE.Vector2(.5,.5)},uH:{value:0},uT:{value:0}}}));
-  sc.add(m);const o={el,m,h:0,th:0};ms.push(o);el.classList.add('gl');
-  el.onpointermove=e=>{const b=el.getBoundingClientRect();o.th=1;m.material.uniforms.uM.value.set((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)};el.onpointerleave=()=>o.th=0};im.src=P[el.dataset.k]});
- new IntersectionObserver(es=>{gv=es[0].isIntersecting;cv.style.visibility=gv?'visible':'hidden'}).observe($('#gal'));
- gsap.ticker.add(()=>{if(!gv||modal)return;const now=performance.now()/1000;for(const o of ms){const b=o.el.getBoundingClientRect();o.m.visible=b.bottom>0&&b.top<innerHeight;o.m.position.set(b.left+b.width/2,b.top+b.height/2,0);o.m.scale.set(b.width,b.height,1);o.h+=(o.th-o.h)*.08;const u=o.m.material.uniforms;u.uH.value=o.h;u.uT.value=now;u.uR.value.set(b.width,b.height)}r.render(sc,cm)});
+  sc.add(m);const o={box,m,h:0,th:0};ms.push(o);el.classList.add('gl');
+  box.onpointermove=e=>{const b=box.getBoundingClientRect();o.th=1;m.material.uniforms.uM.value.set((e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height)};box.onpointerleave=()=>o.th=0};im.src=P[GA[+el.dataset.i][0]]});
+ new IntersectionObserver(es=>{gv=es[0].isIntersecting;cv.style.visibility=gv?'visible':'hidden'}).observe($('#art'));
+ gsap.ticker.add(()=>{if(!gv||modal)return;const now=performance.now()/1000;for(const o of ms){const b=o.box.getBoundingClientRect();o.m.visible=b.bottom>0&&b.top<innerHeight;o.m.position.set(b.left+b.width/2,b.top+b.height/2,0);o.m.scale.set(b.width,b.height,1);o.h+=(o.th-o.h)*.08;const u=o.m.material.uniforms;u.uH.value=o.h;u.uT.value=now;u.uR.value.set(b.width,b.height)}r.render(sc,cm)});
  addEventListener('resize',()=>{cm.right=innerWidth;cm.bottom=innerHeight;cm.updateProjectionMatrix();r.setSize(innerWidth,innerHeight,false)});
 }
+/* ---------- trailer modal ---------- */
+const tm=$('#tmod'),tv=$('#tv');
+function openT(){tv.poster=A.key;tv.src=A.trailer;tm.style.display='grid';modal=1;lock(1);hv.pause();if(!RM)gsap.fromTo('.tw',{y:30,opacity:0},{y:0,opacity:1,duration:.6,ease:'power3.out'});tv.play().catch(()=>{});$('#tcl').focus()}
+$('#tr').onclick=openT;$('#tcl').onclick=closeAll;$('#tbk').onclick=closeAll;
 /* ---------- cursor, magnetic ---------- */
 if(FINE&&!RM){const cd=$('#cd'),cr=$('#cr');let cx=0,cy=0,rx=0,ry=0,hov=0;
  addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;cd.style.transform=`translate(${cx}px,${cy}px)`});
- document.addEventListener('pointerover',e=>hov=!!e.target.closest('a,button,.gt,.card'));
+ document.addEventListener('pointerover',e=>hov=!!e.target.closest('a,button,.gt,.card,summary'));
  gsap.ticker.add(()=>{rx+=(cx-rx)*.16;ry+=(cy-ry)*.16;cr.style.transform=`translate(${rx}px,${ry}px) scale(${hov?1.8:1})`});
  $$('.mag').forEach(b=>{b.onpointermove=e=>{const r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.32,y:(e.clientY-r.top-r.height/2)*.32,duration:.4})};b.onpointerleave=()=>gsap.to(b,{x:0,y:0,duration:1,ease:'elastic.out(1,.4)'})})}
-$('#wl').onclick=()=>$('#wm').textContent='Demo only: EMBERFALL is a fictional concept, so there is nothing to wishlist yet.';
+/* ---------- wishlist form + FAQ ---------- */
+$('#wf').onsubmit=e=>{e.preventDefault();const em=$('#em'),m=$('#fm');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())){em.setAttribute('aria-invalid','true');m.className='hud er';m.textContent='Enter a valid email address, like you@example.com.';em.focus();return}
+ em.removeAttribute('aria-invalid');m.className='hud ok';m.textContent="You're on the list. Demo only: nothing was sent or saved.";$('#wf').style.display='none';if(!RM)gsap.from(m,{y:16,opacity:0,duration:.8,ease:'power3.out'})};
+$$('#faq details').forEach(d=>d.ontoggle=()=>{if(d.open)$$('#faq details').forEach(o=>{if(o!==d)o.open=false})});
 /* ---------- sound (procedural wind, off by default) ---------- */
 let ac,gn,on=0;
 $('#snd').onclick=()=>{
@@ -321,19 +419,19 @@ $('#snd').onclick=()=>{
   const gm=ac.createGain();gm.gain.value=.55;const o2=ac.createOscillator(),g2=ac.createGain();o2.frequency.value=.13;g2.gain.value=.25;o2.connect(g2);g2.connect(gm.gain);o2.start();
   gn=ac.createGain();gn.gain.value=0;s.connect(f);f.connect(gm);gm.connect(gn);gn.connect(ac.destination);s.start()}
  on=!on;ac.resume();gn.gain.setTargetAtTime(on?.16:0,ac.currentTime,.6);$('#snd').textContent='Sound: '+(on?'on':'off');$('#snd').setAttribute('aria-pressed',on?'true':'false')};
-/* ---------- boot ---------- */
-const fonts=Promise.race([document.fonts?document.fonts.ready:0,new Promise(r=>setTimeout(r,2500))]);
-function intro(){
- gsap.set('.ch',{y:0,yPercent:105});
- const tl=gsap.timeline({onComplete:()=>{$('#pre').remove();document.documentElement.style.overflow='';ScrollTrigger.refresh()}});
- tl.to('#pre',{yPercent:-100,duration:1.1,ease:'power4.inOut'})
-  .fromTo('.bar',{scaleY:0},{scaleY:1,duration:1.1,ease:'power3.inOut'},'-=.5')
-  .fromTo('.ch',{y:0,yPercent:105},{y:0,yPercent:0,duration:1.1,stagger:.06,ease:'power4.out'},'-=.7')
-  .fromTo('.hr,.mq',{y:24,opacity:0},{y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'},'-=.7');
- GL&&GL.ready();ready=true;lenis&&lenis.start()}
-if(RM){$('#pre').remove();GL&&GL.ready();ready=true}
-else{document.documentElement.style.overflow='hidden';lenis&&lenis.stop();
- const o={v:0};gsap.to(o,{v:100,duration:2.4,ease:'power2.inOut',onUpdate:()=>{$('#pc').textContent=String(Math.round(o.v)).padStart(3,'0');$('#pbar').style.transform=`scaleX(${o.v/100})`},onComplete:()=>fonts.then(intro)})}
+/* ---------- boot (always done within 3s) ---------- */
+let started=0;
+function intro(){if(started)return;started=1;
+  const tl=gsap.timeline({onComplete:()=>{const p=$('#pre');p&&p.remove();lock(0);ScrollTrigger.refresh();rail()}});
+ tl.to('#pre',{yPercent:-100,duration:1,ease:'power4.inOut'})
+  
+  .fromTo('.ch',{yPercent:110,opacity:0},{yPercent:0,opacity:1,duration:1.1,stagger:.06,ease:'power4.out'},'-=.6')
+  .fromTo('.hr',{y:24,opacity:0},{y:0,opacity:1,duration:.9,stagger:.12,ease:'power3.out'},'-=.7');
+ GL&&GL.ready();ready=true}
+if(RM){const p=$('#pre');p&&p.remove();GL&&GL.ready();ready=true}
+else{lock(1);const o={v:0};
+ gsap.to(o,{v:100,duration:2.2,ease:'power2.inOut',onUpdate:()=>{$('#pc').textContent=String(Math.round(o.v)).padStart(3,'0');$('#pbar').style.transform=`scaleX(${o.v/100})`},onComplete:intro});
+ setTimeout(intro,3000)}
 addEventListener('load',()=>ScrollTrigger.refresh());
 </script>
 </body></html>
