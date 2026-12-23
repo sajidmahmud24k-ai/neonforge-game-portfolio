@@ -387,14 +387,189 @@ main>section{transition:opacity .8s ease}
 #khint b{color:#ffb37a;font-weight:400}
 dialog{box-shadow:0 0 70px rgba(255,122,47,.28),0 40px 90px -30px #000}
 @media(prefers-reduced-motion:reduce){#pre{display:none}h1::after{display:none}h1 .split-char,h1>span{animation:none}h2 .fw{animation:none}.rl{transition:none}.lbar{transition:none}body.topen main>section:not(#trailer){opacity:1}}
+
+/* ===== v12-ultra2: music dock + equal-size system + video presentation ===== */
+.skip{position:fixed;left:12px;top:-60px;z-index:70;background:var(--e);color:#140b06;padding:12px 18px;font:13px var(--mo);text-decoration:none;transition:top .25s}
+.skip:focus{top:12px}
+header .hact{display:flex;align-items:center;gap:8px;flex:none}
+#hw.here i{text-decoration:underline;text-underline-offset:4px}
+/* music dock: bottom-right, never touches header/wishlist */
+.dock{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;min-height:52px;background:linear-gradient(180deg,#1a2b2f,#0d181b);box-shadow:0 14px 36px -10px #000d,0 0 0 1px #ff7a2f55,0 0 22px #ff7a2f26;backdrop-filter:blur(8px);transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .35s,box-shadow .3s;animation:dockin .7s cubic-bezier(.16,1,.3,1) .9s both}
+@keyframes dockin{from{transform:translateY(80px);opacity:0}to{transform:none;opacity:1}}
+.dock i{background:transparent;min-height:50px;padding:0 40px 0 18px;font-size:12.5px;letter-spacing:.16em;transition:padding .35s}
+.dock .eqm{right:14px;height:18px}
+.dock .eqm b{height:18px}
+body.snd-on .dock{box-shadow:0 14px 36px -10px #000d,0 0 0 1px #ffb347aa,0 0 30px #ff7a2f55}
+body.topen .dock{opacity:0;pointer-events:none;transform:translateY(16px)}
+.dock.mini i{padding:0 34px 0 14px}
+@media(hover:hover) and (pointer:fine){.dock:hover{transform:translateY(-3px)}}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* equal-size system: media fills its frame, frames never grow */
+.fr{flex:none;width:100%;align-self:start}
+.log .fr{align-self:stretch;height:100%}
+.fr>img,.fr>video{position:absolute;inset:0;width:100%;height:100%}
+.g{align-items:stretch}
+#roster,#beasts,#feat,#cards,#gal,#asks,#logs{grid-auto-rows:1fr}
+.card>.b{width:100%}
+.card h3,.card p{overflow-wrap:break-word}
+/* heroes roster: aligned rows inside equal cards */
+#roster .card>small{min-height:1.8em}
+#roster .card>small:last-of-type{min-height:3.6em}
+#roster h3{min-height:1.2em;white-space:nowrap}
+#roster .card>p{min-height:3.16em}
+/* bestiary */
+#beasts h3{min-height:1.2em;white-space:nowrap}
+#beasts .card>small{min-height:3.6em}
+#beasts q{min-height:2.7em}
+#beasts .chip{align-self:flex-start;min-height:34px;display:inline-flex;align-items:center}
+#beasts .card>a{margin-top:auto}
+/* play features */
+#feat h3{min-height:1.2em}
+#feat .card>p{min-height:6.32em}
+@media(max-width:640px){#feat .card>p{min-height:4.74em}}
+/* gallery */
+#gal>button{display:flex;flex-direction:column;height:100%}
+#gal .cap{min-height:2.8em}
+@media(max-width:640px){#gal .cap{min-height:4.2em;font-size:13px}}
+/* editions */
+.badge.ghost{visibility:hidden}
+#cards .card>p:not(.price){min-height:4.74em}
+@media(min-width:1025px){#cards .beam{transform:none}#cards .beam:hover{transform:translateY(-4px)}}
+/* devlog: three identical rows */
+#logs{display:grid;gap:14px}
+.log{grid-template-columns:112px 1fr;align-items:stretch;margin-bottom:0;border:1px solid #ffffff14;border-left:2px solid var(--e);background:linear-gradient(180deg,#142428,#0f1c1f);padding:14px}
+.log:first-child{grid-template-columns:112px 1fr}
+.log>div:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.log details{margin-top:auto}
+.log p{min-height:3.16em}
+@media(min-width:641px){.log,.log:first-child{grid-template-columns:280px 1fr;padding:18px}.log p{min-height:3.16em}}
+/* how: five identical cards, last row centred */
+#asks{grid-template-columns:1fr}
+#asks .card{height:100%}
+#asks h3{min-height:2.4em;padding-right:44px}
+#asks .card>p{min-height:4.74em}
+@media(min-width:641px){#asks{display:flex;flex-wrap:wrap;justify-content:center}
+#asks .card{flex:0 1 calc((100% - 24px)/3);height:auto}}
+.req span{height:100%}
+#faq details{margin-bottom:12px;min-height:104px;display:flex;flex-direction:column;justify-content:center}
+/* world: map and region image identical size */
+@media(min-width:768px){.wsplit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+#region{display:flex;flex-direction:column;gap:8px}
+#region h3{min-height:1.2em}
+#region .chips{min-height:76px;align-content:flex-start;margin:0}
+#region>p{min-height:6.32em;margin:0}
+@media(max-width:767px){#region>p{min-height:4.74em}#region .chips{min-height:40px}}
+#map .pin:first-of-type span{transform:translateX(-24%)}
+#map .pin:last-of-type span{transform:translateX(-76%)}
+#count{text-align:center;border-block:1px solid #ffffff1c;padding:16px 8px}
+/* play tabs: constant panel height across tabs */
+#tabs .b,#plat .b,#filters .b{flex:1 1 0}
+#tabs .b i,#plat .b i,#filters .b i{padding:0 8px}
+#tabtext{min-height:340px}
+@media(max-width:640px){#tabtext{min-height:360px}}
+/* equal button rows */
+#chapters,#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#list{grid-template-columns:1fr}
+@media(min-width:641px){#list{grid-template-columns:1fr 1fr}}
+@media(min-width:1025px){#list{grid-template-columns:repeat(4,1fr)}}
+#chapters .b,#list .b{width:100%;min-height:52px}
+#chapters .b i,#list .b i{white-space:normal;text-align:center;line-height:1.35;padding:6px 10px}
+.bandrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;grid-auto-rows:1fr}
+.bandrow span{text-align:center;display:flex;align-items:center;justify-content:center;min-height:44px}
+@media(min-width:641px){.bandrow{grid-template-columns:repeat(4,1fr)}}
+/* hero chips + countdown: equal cells */
+.hero .chips-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hero .chip{text-align:center;display:flex;align-items:center;justify-content:center;min-height:40px}
+@media(min-width:641px){.hero .chips-row{grid-template-columns:repeat(6,auto);justify-content:start}.hero .chip{padding:6px 16px}}
+#cd span{min-width:58px;text-align:center}
+/* rails on phone: equal cards + edge fade + progress */
+@media(max-width:640px){.rail{mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}}
+.railprog{height:3px;background:#ffffff1c;margin-top:2px;position:relative;overflow:hidden}
+.railprog i{position:absolute;inset:0;background:linear-gradient(90deg,#e85a17,#ffb347);transform-origin:left;transform:scaleX(.2)}
+@media(min-width:641px){.railprog{display:none}}
+/* video presentation */
+#player .swrap:before{content:"";position:absolute;inset:-6% -4%;background:radial-gradient(60% 80% at 50% 55%,#ff7a2f33,transparent 70%);filter:blur(18px);z-index:-1;pointer-events:none}
+#screen{border:1px solid #ffb34744;box-shadow:0 34px 90px -34px #000,0 0 0 1px #000,inset 0 0 0 1px #ffffff14}
+#screen .prevlab{border-radius:999px;background:#0b1416d9;backdrop-filter:blur(6px);padding:7px 14px}
+.vchip{position:absolute;right:12px;bottom:12px;z-index:4;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border:1px solid #ffb34777;border-radius:999px;background:#0b1416d9;backdrop-filter:blur(6px);color:#ffd9a0;font:11.5px var(--mo);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s,transform .2s}
+.vchip:hover{background:#1d3236;color:#fff}
+.vchip:active{transform:scale(.96)}
+.vchip.on{background:linear-gradient(90deg,#ff7a2f,#e85a17);color:#140b06;border-color:transparent}
+#band .vchip{bottom:64px}
+.fr video{transition:filter .5s}
+.fr:hover video{filter:brightness(1.06)}
+/* image hover zoom + shine, all card groups */
+#roster .fr img,#beasts .fr img,.log .fr img,#gal .fr img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+@media(hover:hover) and (pointer:fine){#roster .card:hover .fr img,#beasts .card:hover .fr img,.log:hover .fr img{transform:scale(1.07)}}
+/* section ember divider that grows on scroll (CSS scroll-driven, progressive) */
+main>section.w{border-top:1px solid #ffffff10}
+@supports (animation-timeline:view()){
+ main>section.w:after{content:"";position:absolute;top:-1px;left:16px;width:min(220px,40%);height:2px;background:linear-gradient(90deg,var(--e),transparent);transform-origin:left;animation:growline linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+ @keyframes growline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ #roster .fr img,#beasts .fr img{animation:imgin linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ @keyframes imgin{from{transform:scale(1.14)}to{transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){.dock{animation:none}main>section.w:after{display:none}#roster .fr img,#beasts .fr img{animation:none}}
+
+/* ultra2 audit round: gallery 2col phone, story wider, trailer fit, chips, khint, bandcap */
+header{background:#0b1416fa;backdrop-filter:blur(10px)}
+section{scroll-margin-top:66px}
+@media(max-width:640px){
+ #gal{grid-template-columns:1fr 1fr;gap:8px}
+ #gal .cap{min-height:2.8em}
+ #gal .cat{font-size:10px;padding:4px 7px;top:8px;left:8px}
+ .hero .chip{font-size:10.5px;letter-spacing:.06em;padding:6px 4px}
+ #player button.play{width:150px;height:118px}
+ #player button.play i{width:68px;height:68px;min-height:68px}
+ #screen .ctl{padding:6px 8px;gap:6px}
+ #screen .ctl button{min-width:40px;min-height:44px}
+ #screen .ctl input[type=range]{height:36px}
+ #screen .ctl .tm{font-size:12px}
+ .lbar{height:4%}
+ .bandcap{padding:30px 16px 12px}
+ .bandcap b{font-size:15px}
+ #beasts q{min-height:4.05em}
+ #beasts .chip{min-height:46px}
+}
+@media(min-width:641px){#beasts q{min-height:2.7em}
+ .stick .fr{max-width:668px;aspect-ratio:16/10;max-height:62svh}}
+@media(min-width:1025px){
+ #player{max-width:min(1216px,calc((100svh - 400px)*16/9))}
+ #player.clip{max-width:min(720px,calc((100svh - 400px)*16/9))}
+ #stage{align-items:center}
+ #wish .c2>div:first-child{display:flex;flex-direction:column;height:100%}
+ #wish .card{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:14px}
+}
+.hero #cd{width:min(620px,100%);justify-content:space-between}
+#cd span{flex:1}
+#chapters{display:flex;flex-wrap:wrap;justify-content:center}
+#chapters .b{flex:0 1 calc(50% - 5px)}
+@media(min-width:641px){#chapters .b{flex:1 1 0}}
+#khint{transition:opacity .4s}
+#khint.off{opacity:0}
+.vstate{position:absolute;left:12px;bottom:12px;z-index:4;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#0b1416d9;border:1px solid #ffb34777;color:#ffb347;font-size:15px;pointer-events:none;transition:opacity .3s}
+.vstate.on{opacity:0}
+#band .vstate{bottom:64px}
+.dock.hide{transform:translateY(96px);opacity:0;pointer-events:none}
+
+/* form + table steadiness */
+#msg{min-height:1.65em}
+#form .b{width:100%}
+table{table-layout:fixed}
+th:first-child,td:first-child{width:34%}
+#stage>div:last-child{display:flex;flex-direction:column}
+#stage q{min-height:2.7em}
+#stage .stat{min-height:26px;align-items:center}
 </style></head><body><div id="pre" aria-hidden="true"><div class="pl"><span>E</span><span>M</span><span>B</span><span>E</span><span>R</span><span>F</span><span>A</span><span>L</span><span>L</span></div><div class="pbar"><i></i></div><small>concept demo</small></div><div id="khint" aria-hidden="true"><b>M</b> music · <b>Space</b> trailer · <b>Esc</b> close</div>
-<header><a class="logo" href="#top" aria-label="EMBERFALL — back to top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="dia" d="M12 1 23 12 12 23 1 12Z"/><path class="fl" d="M12 5.5c.8 3-3 4.4-3 7.4a3.4 3.4 0 0 0 6.8 0c0-1.5-.8-2.4-1.5-3.5-.3 1-.8 1.6-1.4 2 .4-2.2-.1-4.2-.9-5.9Z"/></svg><b>EMBER<em>FALL</em></b></a><nav><a href="#story">Story</a><a href="#play">Play</a><a href="#world">World</a><a href="#heroes">Heroes</a><a href="#media">Media</a><a href="#ed">Editions</a></nav><span><button class="b snd"><i>♪ Tap for sound</i></button> <a class="b pr" id="hw" href="#wish"><i>Wishlist</i></a></span><div id="bar"></div></header>
+<a class="skip" href="#trailer">Skip to trailer</a>
+<header><a class="logo" href="#top" aria-label="EMBERFALL — back to top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="dia" d="M12 1 23 12 12 23 1 12Z"/><path class="fl" d="M12 5.5c.8 3-3 4.4-3 7.4a3.4 3.4 0 0 0 6.8 0c0-1.5-.8-2.4-1.5-3.5-.3 1-.8 1.6-1.4 2 .4-2.2-.1-4.2-.9-5.9Z"/></svg><b>EMBER<em>FALL</em></b></a><nav><a href="#story">Story</a><a href="#play">Play</a><a href="#world">World</a><a href="#heroes">Heroes</a><a href="#media">Media</a><a href="#ed">Editions</a></nav><span class="hact"><a class="b pr" id="hw" href="#wish"><i>Wishlist</i></a></span><div id="bar"></div></header>
 <nav id="rail" aria-label="Chapters"></nav>
 <main>
 <section class="hero" id="top"><picture><source media="(max-width:640px)" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-hero-phone.webp" width="648" height="1152"><source media="(max-width:1024px)" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-hero-tablet.webp" width="1536" height="2048"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-hero-wide.webp" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-hero-wide-1280.webp 1280w,https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-hero-wide.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="A lone warrior on a ridge facing a dying red sun"></picture>
 <div class="grain" aria-hidden="true"></div><div class="w"><p class="k">A fictional action-RPG concept</p><h1>EMBERFALL</h1><div class="rule" aria-hidden="true"></div><q>The sun is dying. Walk toward it.</q><p>One road. Three regions. No sunrise.</p>
-<div class="row"><span class="chip">Action-RPG</span><span class="chip">Single-player + co-op</span><span class="chip">3 regions</span><span class="chip">PC</span><span class="chip">PS5</span><span class="chip">XBOX</span></div>
-<div class="row"><button class="b pr" id="watch"><i>▶ Watch Trailer</i></button><a class="b" href="#wish"><i>Wishlist</i></a><button class="b snd"><i>♪ Tap for sound</i></button></div>
+<div class="row chips-row"><span class="chip">Action-RPG</span><span class="chip">Single-player + co-op</span><span class="chip">3 regions</span><span class="chip">PC</span><span class="chip">PS5</span><span class="chip">XBOX</span></div>
+<div class="row"><button class="b pr" id="watch"><i>▶ Watch Trailer</i></button><a class="b" href="#wish"><i>Wishlist</i></a><button class="b snd"><i>♪ Sound</i></button></div>
 <p class="k">19 March 2027 · fictional concept</p><div id="cd"></div>
 <p><a id="gc" target="_blank" rel="noopener">Add launch date</a> · <a id="ics" download="emberfall.ics">Calendar file</a></p></div><div class="cue" aria-hidden="true">Scroll<i></i></div></section>
 <div class="mq" aria-label="Three regions, one road, no way back"><div id="mq"></div></div>
@@ -404,16 +579,17 @@ dialog{box-shadow:0 0 70px rgba(255,122,47,.28),0 40px 90px -30px #000}
 <section class="w" id="play"><p class="k">03 — Play</p><h2>Fight, forge, survive the dark</h2><p>Three ways through the dying light.</p><div class="g c2"><div><div class="row" id="tabs"></div><div id="tabtext" aria-live="polite"></div></div><div class="fr sq"><video id="tabv" data-v muted loop playsinline preload="none" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-gallery-shot-coast.webp" aria-label="Gameplay concept loop"></video></div></div><div class="g c3" id="feat" style="margin-top:24px"></div></section>
 <section class="w" id="band"><p class="k">Interlude · concept loop</p><h2>The Ashbound are coming</h2><p class="syn">They were wardens once, before the ash took them. Now the whole army walks toward the last light — and the road home runs straight through them.</p><div class="fr r169"><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i><video data-v data-src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/veo-army.mp4" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-band-wide.webp" muted loop playsinline preload="none" aria-label="The Ashbound army marching"></video><div class="bandcap"><b>The Ashbound army, beneath a dying sun</b><span>Concept loop · 0:08</span></div></div><div class="bandrow"><span>One army</span><span>Three regions</span><span>No sunrise</span><span>Hold the last wall</span></div></section>
 <section class="w" id="world"><p class="k">04 — World</p><h2>One road. Three dying lands.</h2><p>Every region is dying differently. Choose where to look first.</p>
-<div class="g wsplit"><div><div class="fr map" id="map"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-map-world.webp" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-map-world.webp 1920w" sizes="(max-width:640px) calc(100vw - 32px),492px" width="1920" height="1200" loading="lazy" alt="Painted map of the three regions"></div><div class="seg big" id="regseg" style="margin-top:14px" aria-hidden="true"><i class="f"></i><i></i><i></i></div></div><div id="region" aria-live="polite"></div></div><h3 id="count" style="margin-top:24px"><b data-n="3">3</b> regions · <b data-n="5">5</b> heroes · <b data-n="1">1</b> road</h3></section>
+<div class="g wsplit"><div><div class="fr map" id="map"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-map-world.webp" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-map-world.webp 1920w" sizes="(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(50vw - 38px),(min-width:1600px) 676px,594px" width="1920" height="1200" loading="lazy" alt="Painted map of the three regions"></div><div class="seg big" id="regseg" style="margin-top:14px" aria-hidden="true"><i class="f"></i><i></i><i></i></div></div><div id="region" aria-live="polite"></div></div><h3 id="count" style="margin-top:24px"><b data-n="3">3</b> regions · <b data-n="5">5</b> heroes · <b data-n="1">1</b> road</h3></section>
 <section class="w" id="best"><p class="k">05 — Bestiary</p><h2>The dark learned your name.</h2><div class="rail" id="beasts"></div><small>Swipe to see all three</small></section>
 <section class="w" id="heroes"><p class="k">06 — Heroes</p><h2>Five walked out. None came back the same.</h2><div class="g split" id="stage" aria-live="polite"></div><div class="rail" id="roster" style="margin-top:24px"></div></section>
 <section class="w" id="media"><p class="k">07 — Media</p><h2>The world, in stills</h2><div class="row" id="filters"></div><div class="g" id="gal"></div></section>
-<section class="w" id="how"><p class="k">08 — How to play</p><h2>The road asks three things of you</h2><div class="g c3" id="asks"></div><div class="g c2" style="margin-top:18px"><div class="card"><span class="ghostn" aria-hidden="true">04</span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" stroke-width="1.6" aria-hidden="true"><path d="M12 3c1 4-4 6-4 10a4.5 4.5 0 009 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5 12 3z"/></svg><h3>Fight with fire</h3><p>Stand in the open. Let them come to your blade.</p></div><div class="card"><span class="ghostn" aria-hidden="true">05</span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" stroke-width="1.6" aria-hidden="true"><path d="M3 8h11a3 3 0 10-3-3M2 12h15a3 3 0 11-3 3M4 16h8"/></svg><h3>Move through ash</h3><p>Stay unseen. The fog is a road, if you know how to walk it.</p></div></div><div class="req"><span><b>60 fps</b>Concept target · PC · demo</span><span><b>16 GB</b>RAM · concept target</span><span><b>SSD</b>Storage · concept target</span></div></section>
+<section class="w" id="how"><p class="k">08 — How to play</p><h2>The road asks three things of you</h2><div class="g" id="asks"></div><div class="req"><span><b>60 fps</b>Concept target · PC · demo</span><span><b>16 GB</b>RAM · concept target</span><span><b>SSD</b>Storage · concept target</span></div></section>
 <section id="ed"><picture><source media="(max-width:640px)" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-editions-bg-phone.webp" width="1152" height="2304"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-editions-bg.webp" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-editions-bg.webp 1920w" sizes="100vw" width="1920" height="1080" loading="lazy" alt="Embers drifting over a dark battlefield"></picture><div class="w"><p class="k">Editions · concept pricing · demo</p><h2>Choose your road.</h2><div class="row" id="plat"></div><div class="g c3" id="cards"></div><table id="matrix"></table></div></section>
 <section class="w" id="log"><p class="k">Devlog · fictional demo entries</p><h2>Notes from the forge</h2><div id="logs"></div></section>
 <section class="w" id="wish"><p class="k">09 — Wishlist</p><h2>Be there when the sun goes out.</h2><div class="g c2"><div><form id="form" novalidate><label for="mail">Email</label><input id="mail" type="email" autocomplete="email" required><button class="b pr"><i>Join the last-light list</i></button><p id="msg" role="status"></p></form><div class="card beam"><b>EMBERFALL — Main Theme (Demo)</b><small>Ambient score · demo</small><div id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button class="b snd"><i>♪ Tap for sound</i></button></div></div><div id="faq"></div></div></section>
 </main>
 <footer><div id="ghost" aria-label="EMBERFALL">EMBERFALL</div><nav class="fnav" aria-label="Footer"><a href="#story">Story</a><a href="#play">Play</a><a href="#world">World</a><a href="#heroes">Heroes</a><a href="#media">Media</a><a href="#ed">Editions</a><a href="#wish">Wishlist</a></nav><div class="footline" aria-hidden="true"></div><p>Fictional concept — portfolio demo. No real game, orders, or payments.</p><p><small>Concept site. Region photographs are third-party stock images, used for demonstration only.</small></p><p><small>Built with HTML, CSS and JavaScript · GSAP</small></p><a class="b" href="#top"><i>Back to top</i></a></footer>
+<button type="button" class="b snd dock" aria-label="Toggle music" aria-pressed="false"><i>♪ Sound</i></button>
 <dialog id="dlg"><form method="dialog"><button class="b"><i>Close</i></button></form><div id="dbody"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Flip.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/CustomEase.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
@@ -425,11 +601,11 @@ const btn=(t,a='',c='')=>`<button type="button" class="b ${c}" ${a}><i>${t}</i><
 const pic=(f,w,h,alt,set='',sizes='',style='')=>`<img src="${f}.webp" ${set?`srcset="${set}" sizes="${sizes}"`:''} width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async" style="${style}">`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,G=window.gsap;
 const save=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType));
-const S3='(max-width:640px) calc(50vw - 24px),(max-width:1024px) calc(33.333vw - 32px),395px';
+const S3='(max-width:640px) calc(50vw - 20px),(max-width:1024px) calc(33.34vw - 25px),(min-width:1600px) 450px,398px';
 
 /* sound */
 const amb=new Audio(B+'ambient.mp3');amb.loop=true;amb.preload='none';let off=false,ac,an;
-const label=()=>$$('.snd i').forEach(i=>i.textContent=off?'♪ Music off':amb.paused?'♪ Tap for sound':'♪ Music on · demo');
+const label=()=>{$$('.snd').forEach(b=>{const d=b.classList.contains('dock')||b.closest('.hero');b.setAttribute('aria-pressed',String(!amb.paused&&!off));const i=b.querySelector('i');if(i)i.textContent=d?(off?'♪ Music off':amb.paused?'♪ Sound':'♪ Music on'):(off?'♪ Music off':amb.paused?'♪ Tap for sound':'♪ Music on · demo')})};
 amb.onplaying=amb.onpause=label;window.__amb=amb;window.__sndState=()=>({off,ac:!!ac,an});window.__tick=f=>tick(f);
 function unlock(){if(!ac){ac=new AudioContext;if(new URL(B,location.href).origin===location.origin){an=ac.createAnalyser();an.fftSize=64;an.smoothingTimeConstant=.8;ac.createMediaElementSource(amb).connect(an).connect(ac.destination);eq()}}ac.resume();if(!off)amb.play().catch(()=>{})}
 function eq(){$('#eq').classList.add('live');const d=new Uint8Array(32);(function f(){an.getByteFrequencyData(d);$$('#eq i').forEach((e,i)=>e.style.transform=`scaleY(${amb.paused?.12:.12+d[i*3+1]/290})`);requestAnimationFrame(f)})()}
@@ -439,7 +615,7 @@ $$('.snd').forEach(b=>b.onclick=()=>{off=!amb.paused;unlock();if(off)amb.pause()
 
 /* one video at a time */
 const seen=new Map;let trailing=false,previewing=false;
-function pick(){const lim=(fine&&innerWidth>1024)?2:1;const ranked=[...seen].filter(([,r])=>r>.3).sort((a,b)=>b[1]-a[1]).slice(0,lim).map(([v])=>v);$$('video[data-v]').forEach(v=>{if(ranked.includes(v)&&!trailing&&!previewing&&!calm&&!save&&!document.hidden){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})}
+function pick(){const lim=(fine&&innerWidth>1024)?2:1;const ranked=[...seen].filter(([,r])=>r>.3).sort((a,b)=>((b[0].dataset.sound?9:0)+b[1])-((a[0].dataset.sound?9:0)+a[1])).slice(0,lim).map(([v])=>v);$$('video[data-v]').forEach(v=>{if(ranked.includes(v)&&!trailing&&!previewing&&!calm&&!save&&!document.hidden){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})}
 const vo=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.intersectionRatio));pick()},{threshold:[0,.3,.6,.9]});
 document.addEventListener('visibilitychange',()=>{pick();if(document.hidden)ac?.suspend();else ac?.resume()});
 if(!calm&&!save){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'metadata'});v.dataset.v=1;v.dataset.src=B+(innerWidth<=640?'hero-portrait.mp4':'hero-desk.mp4');v.poster=B+(innerWidth<=640?'v12-hero-phone.webp':'v12-hero-wide.webp');v.setAttribute('aria-hidden','true');v.addEventListener('canplay',()=>v.classList.add('on'),{once:true});$('#top').insertBefore(v,$('#top .grain'))}
@@ -487,11 +663,11 @@ put('#feat',[['explore-loop','v12-gallery-shot-coast','Walk the dying world','Cl
 /* world */
 const regs=[['coast','Drowned Coast','Cinder Brute','Black sand, cold tide, and the wrecks of a fleet that burned at anchor. Sunken forges still smoke beneath the grey water.',24,68],['peaks','Ashen Peaks','Beast','The Beast sleeps where the snow turned to ash. Nothing grows in its shadow, and the wind carries cinders instead of snow.',54,28],['vale','Fogbound Vale','Ash Wraith','Voices in the mist remember your name. The fog learned to wear a shape, and it hunts by sound.',74,60]];
 const landmarks=['Sunken forges','The crater shadow','Fog that hunts by sound'];
-let reg=-1;function region(i){if(i==reg)return;reg=i;const r=regs[i];put('#region',`<div class="fr" style="aspect-ratio:16/10">${pic('v12-world-'+r[0],1560,975,r[1]+' landscape under a dying sky',`v12-world-${r[0]}.webp 1560w`,'(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(58vw - 48px),688px')}</div><h3>${r[1]}</h3><div class="chips"><span class="chip">Home of the ${r[2]}</span><span class="chip">${landmarks[i]}</span><span class="chip">Region 0${i+1}/03</span></div><p>${r[3]}</p>`);$$('.pin').forEach((p,n)=>p.setAttribute('aria-pressed',n==i));$$('#regseg i').forEach((s,n)=>s.classList.toggle('f',n<=i));if(G&&!calm)G.fromTo('#region>*',{opacity:0,y:14},{opacity:1,y:0,stagger:.06,duration:.6,clearProps:'opacity,transform'})}
+let reg=-1;function region(i){if(i==reg)return;reg=i;const r=regs[i];put('#region',`<div class="fr" style="aspect-ratio:16/10">${pic('v12-world-'+r[0],1560,975,r[1]+' landscape under a dying sky',`v12-world-${r[0]}.webp 1560w`,'(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(50vw - 38px),(min-width:1600px) 676px,594px')}</div><h3>${r[1]}</h3><div class="chips"><span class="chip">Home of the ${r[2]}</span><span class="chip">${landmarks[i]}</span><span class="chip">Region 0${i+1}/03</span></div><p>${r[3]}</p>`);$$('.pin').forEach((p,n)=>p.setAttribute('aria-pressed',n==i));$$('#regseg i').forEach((s,n)=>s.classList.toggle('f',n<=i));if(G&&!calm)G.fromTo('#region>*',{opacity:0,y:14},{opacity:1,y:0,stagger:.06,duration:.6,clearProps:'opacity,transform'})}
 regs.forEach((r,i)=>{const p=document.createElement('button');p.className='pin';p.style.cssText=`left:${r[4]}%;top:${r[5]}%`;p.innerHTML=`<span>${r[1]}</span>`;p.onclick=()=>{tick();region(i)};$('#map').append(p)});region(0);
 
 /* bestiary */
-put('#beasts',[['eye','The Beast','World-eater · Ashen Peaks','It opened its eye when the sun began to die.','Only Emberbrand can wound it',5,'Nothing in the Ashen Peaks grows in its shadow. The wardens say it is not hunting; it is waiting for the last light to go out.','Kael Riven'],['brute','Cinder Brute','Great Ashbound · Drowned Coast','It carries the forge that made it, on its back.','Strike when the forge vents',4,'The drowned forges made it, and it never left them. When its back vents fire, the old armour cracks — that is your moment.','Ilya Fen'],['wraith','Ash Wraith','Ashbound · Fogbound Vale','The fog learned to wear a shape.','Quench its fire, then strike',3,'It hunts by sound through the mist of the Vale. Quench the fire that holds its shape together, and it slows in the ash.','Sera Vane']].map(([f,n,sub,line,weak,th,lore,hunter],bi)=>`<article class="card" style="--c:${['#ff7a2f','#e85a17','#7fa8a0'][bi]}"><div class="fr r45">${pic('v12-beast-'+f,960,1200,n+' looming out of smoke and ash',`v12-beast-${f}.webp 960w`,'(max-width:640px) 260px,(max-width:1024px) calc(33.333vw - 32px),395px')}</div><h3>${n}</h3><small>${sub}</small><q>${line}</q><span class="chip">${weak}</span><div class="seg" aria-label="Threat ${th} of 5"><small>Threat</small>${[1,2,3,4,5].map(k=>`<i class="${k<=th?'f':''}"></i>`).join('')}</div><details><summary>Read the warning</summary><p>${lore}</p></details><a href="#heroes" style="display:inline-flex;align-items:center;min-height:44px">Hunted by ${hunter} →</a></article>`).join(''));
+put('#beasts',[['eye','The Beast','World-eater · Ashen Peaks','It opened its eye when the sun began to die.','Only Emberbrand can wound it',5,'Nothing in the Ashen Peaks grows in its shadow. The wardens say it is not hunting; it is waiting for the last light to go out.','Kael Riven'],['brute','Cinder Brute','Great Ashbound · Drowned Coast','It carries the forge that made it, on its back.','Strike when the forge vents',4,'The drowned forges made it, and it never left them. When its back vents fire, the old armour cracks — that is your moment.','Ilya Fen'],['wraith','Ash Wraith','Ashbound · Fogbound Vale','The fog learned to wear a shape.','Quench its fire, then strike',3,'It hunts by sound through the mist of the Vale. Quench the fire that holds its shape together, and it slows in the ash.','Sera Vane']].map(([f,n,sub,line,weak,th,lore,hunter],bi)=>`<article class="card" style="--c:${['#ff7a2f','#e85a17','#7fa8a0'][bi]}"><div class="fr r45">${pic('v12-beast-'+f,960,1200,n+' looming out of smoke and ash',`v12-beast-${f}.webp 960w`,'(max-width:640px) 200px,(max-width:1024px) calc(33.34vw - 67px),(min-width:1600px) 408px,356px')}</div><h3>${n}</h3><small>${sub}</small><q>${line}</q><span class="chip">${weak}</span><div class="seg" aria-label="Threat ${th} of 5"><small>Threat</small>${[1,2,3,4,5].map(k=>`<i class="${k<=th?'f':''}"></i>`).join('')}</div><details><summary>Read the warning</summary><p>${lore}</p></details><a href="#heroes" style="display:inline-flex;align-items:center;min-height:44px">Hunted by ${hunter} →</a></article>`).join(''));
 
 /* heroes */
 const H=[
@@ -500,7 +676,7 @@ const H=[
 ['maren','Mother Maren','Forge-Keeper','Drowned Coast','warm, stubborn, tireless','#C9A04A','Every blade I make remembers the sun.',["Forge-Keeper's Hands",'She mends broken steel in the middle of battle.','Quench','She quenches the fire that guards the Ashbound — and slows them in the ash.','The Last Forging',"She strikes the anvil once, and every ally's weapon catches fire."],[66,44,78,88],'Forge hammer','Ash Wraith','veo2-maren'],
 ['ilya','Ilya Fen','Ember Scout','Fogbound Vale','young, brave, bright','#E8B34B','I carry the last light. I am not afraid of the dark.',['Blueflame Sense','Her lantern reveals what hides in the fog.','Ember Arrow','She looses a burning arrow that lights the dark where it lands.','Dawn Volley','A sky of ember arrows falls like the first light returning.'],[62,91,48,74],'Ashwood longbow + ember lantern','Cinder Brute','veo2-ilya'],
 ['bram','Bram Holt','Captain of the Last Wall','Drowned Coast','steady, loyal, immovable','#d96a55','The wall stands while I stand.',['Hold the Wall','Behind his shield, no ally falls.','Shield of Cinders','His shield drinks the fire meant for the line behind him.','The Last Wall Stands','For one shining moment, the wall cannot break — and neither can he.'],[78,50,95,72],'Oathkeeper greatsword + tower shield','The Beast','veo2-bram']];
-function stage(i){const[f,n,t,home,words,c,q,a,st,w,prey]=H[i];const e=put('#stage',`<div class="fr r43">${pic('v12-stage-'+f,1200,900,n+', '+t+', ready for battle',`v12-stage-${f}.webp 1200w`,'(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(55vw - 48px),680px')}</div><div><small>0${i+1}/05 · ${home}</small><h3>${n} — ${t}</h3><q>${q}</q>${[0,2,4].map((k,x)=>`<p><span class="ability"><b style="color:${c}">${a[k]}</b><span class="chip">${['Passive','Skill','Ultimate'][x]}</span></span>${a[k+1]}</p>`).join('')}${['Power','Speed','Guard','Resolve'].map((l,k)=>`<div class="stat">${l}<s style="width:${st[k]}%"></s>${st[k]}</div>`).join('')}<p><small>${w} · Prey: ${prey}</small></p></div>`);e.style.setProperty('--c',c);if(G&&!calm){G.fromTo('#stage>*',{opacity:0,y:20},{opacity:1,y:0,stagger:.08,duration:.7,clearProps:'opacity,transform'});G.fromTo('#stage s',{scaleX:0},{scaleX:1,duration:.9,clearProps:'transform'})}}
+function stage(i){const[f,n,t,home,words,c,q,a,st,w,prey]=H[i];const e=put('#stage',`<div class="fr r43">${pic('v12-stage-'+f,1200,900,n+', '+t+', ready for battle',`v12-stage-${f}.webp 1200w`,'(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(100vw - 48px),(min-width:1600px) 776px,684px')}</div><div><small>0${i+1}/05 · ${home}</small><h3>${n} — ${t}</h3><q>${q}</q>${[0,2,4].map((k,x)=>`<p><span class="ability"><b style="color:${c}">${a[k]}</b><span class="chip">${['Passive','Skill','Ultimate'][x]}</span></span>${a[k+1]}</p>`).join('')}${['Power','Speed','Guard','Resolve'].map((l,k)=>`<div class="stat">${l}<s style="width:${st[k]}%"></s>${st[k]}</div>`).join('')}<p><small>${w} · Prey: ${prey}</small></p></div>`);e.style.setProperty('--c',c);if(G&&!calm){G.fromTo('#stage>*',{opacity:0,y:20},{opacity:1,y:0,stagger:.08,duration:.7,clearProps:'opacity,transform'});G.fromTo('#stage s',{scaleX:0},{scaleX:1,duration:.9,clearProps:'transform'})}}
 function meet(i){const[f,n,t,,,c,q,,,,,v]=H[i];tick(300);stage(i);const d=$('#dlg');d.style.setProperty('--c',c);put('#dbody',`<h3>${n} — ${t}</h3><q>${q}</q>${pic(f,1000,[1333,1333,1333,1250,1777][i],n+' portrait','','','max-height:40svh;object-fit:contain')}<video src="${B+v}.mp4" poster="${B}v12-stage-${f}.webp" muted loop playsinline controls ${calm||save?'preload="none"':'autoplay'} aria-label="${n} in motion"></video>`);trailing=true;pick();d.showModal()}
 $('#dlg').onclose=()=>{$('#dbody').innerHTML='';trailing=false;pick()};
 put('#roster',H.map(([f,n,t,home,words,c],i)=>`<article class="card" style="--c:${c}"><div class="fr r45" data-pv="${H[i][11]}">${pic(f,1000,[1333,1333,1333,1250,1777][i],n+', '+t,'','','--fy:'+[18,18,18,18,8][i]+'%')}</div><small>0${i+1}/05 · ${home}</small><h3>${n}</h3><small>${t}</small><p>${words}</p>${btn('Meet '+n.replace('Mother ','').split(' ')[0])}</article>`).join(''));$$('#roster button').forEach((b,i)=>b.onclick=()=>meet(i));stage(0);
@@ -516,19 +692,19 @@ put('#filters',['All','Heroes','World','Combat'].map((f,i)=>btn(f,`aria-pressed=
 $$('#filters button').forEach(b=>b.onclick=()=>{const f=b.textContent,items=$$('#gal>button'),st=G&&window.Flip&&!calm&&Flip.getState(items);$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x==b));items.forEach(x=>x.hidden=f!='All'&&x.dataset.g!=f);if(st)Flip.from(st,{duration:.5,scale:true});window.ScrollTrigger?.refresh()});
 
 /* how, editions, devlog, faq */
-put('#asks',[['M12 3v3M4 12h2M18 12h2M6 6l2 2M18 6l-2 2M7 16a5 5 0 0110 0M3 20h18','Walk toward the dying sun','Cross three regions on one road, with no way back.'],['M14 4l6 6-3 3-6-6zM12 10l-8 8 2 2 8-8','Forge your blade','Turn fallen embers into weapons that remember their fire.'],['M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z','Hold the last wall','Hold the wall together — or watch it fall alone.']].map(([d,h,p],ai)=>`<div class="card"><span class="ghostn" aria-hidden="true">0${ai+1}</span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg><h3>${h}</h3><p>${p}</p></div>`).join(''));
+put('#asks',[['M12 3v3M4 12h2M18 12h2M6 6l2 2M18 6l-2 2M7 16a5 5 0 0110 0M3 20h18','Walk toward the dying sun','Cross three regions on one road, with no way back.'],['M14 4l6 6-3 3-6-6zM12 10l-8 8 2 2 8-8','Forge your blade','Turn fallen embers into weapons that remember their fire.'],['M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z','Hold the last wall','Hold the wall together — or watch it fall alone.'],['M12 3c1 4-4 6-4 10a4.5 4.5 0 009 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5 12 3z','Fight with fire','Stand in the open. Let them come to your blade.'],['M3 8h11a3 3 0 10-3-3M2 12h15a3 3 0 11-3 3M4 16h8','Move through ash','Stay unseen. The fog is a road, if you know how to walk it.']].map(([d,h,p],ai)=>`<div class="card"><span class="ghostn" aria-hidden="true">0${ai+1}</span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg><h3>${h}</h3><p>${p}</p></div>`).join(''));
 const inc=['Base game','Digital artbook','Soundtrack','Ember weapon skin','Season pass','Early access'],ed=[['Wanderer','39.99','The full road: three regions, one ending.',1],['Warden','59.99','Adds the artbook, the soundtrack, and the Emberbrand skin.',4],['Last Ember','79.99','Everything, plus the season pass and early access to the road ahead.',6]];
-function editions(p){put('#cards',ed.map(([n,pr,d,c],i)=>`<article class="card ${i==1?'beam':''}">${i==1?'<span class="badge">Recommended · demo</span>':''}<h3>${n}</h3><p class="price">$${pr}</p><p>${d}</p><ul class="check">${inc.map((x,k)=>`<li class="${k<c?'':'off'}">${x}</li>`).join('')}</ul><a class="b ${i==1?'pr':''}" href="#wish"><i>Wishlist on ${p}</i></a></article>`).join(''));$$('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==p))}
+function editions(p){put('#cards',ed.map(([n,pr,d,c],i)=>`<article class="card ${i==1?'beam':''}">${i==1?'<span class="badge">Recommended · demo</span>':'<span class="badge ghost" aria-hidden="true">Recommended · demo</span>'}<h3>${n}</h3><p class="price">$${pr}</p><p>${d}</p><ul class="check">${inc.map((x,k)=>`<li class="${k<c?'':'off'}">${x}</li>`).join('')}</ul><a class="b ${i==1?'pr':''}" href="#wish"><i>Wishlist on ${p}</i></a></article>`).join(''));$$('#plat button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==p))}
 put('#plat',['PC','PS5','XBOX'].map(p=>btn(p)).join(''));$$('#plat button').forEach(b=>b.onclick=()=>{tick();editions(b.textContent)});editions('PC');
 put('#matrix',`<tr><th>Includes</th>${ed.map(e=>`<th>${e[0]}</th>`).join('')}</tr>`+inc.map((n,k)=>`<tr><td>${n}</td>${ed.map(e=>`<td>${k<e[3]?'✓':'—'}</td>`).join('')}</tr>`).join(''));
-put('#logs',[['forge','Dec 18, 2026','The forge gets heavier',"Every hammer hit now throws sparks. Maren's work should feel like work.",'Heavier swings, a longer ring after each strike, and a forge that glows brighter the longer she stays at it.'],['map','Dec 11, 2026','Ashen Peaks region pass','New ridges above the crater, and a path that does not forgive a wrong step.','The climb now reads from below, so you can plan it before you start.'],['combat','Dec 4, 2026','Tighter dodges','The step now answers the swing. Read it, or burn.','A late dodge should feel like your mistake, never the game’s.']].map(([f,d,h,p,more],i)=>`<article class="log"><div class="fr r43">${pic('v12-devlog-'+f,1080,810,h+' — concept art',`v12-devlog-${f}.webp 1080w`,i?'(max-width:640px) 112px,280px':'(max-width:640px) calc(100vw - 32px),560px')}</div><div><small>${d}${i?'':' · Latest'}</small><h3>${h}</h3><p>${p}</p><details><summary>Read more</summary><p>${more}</p></details></div></article>`).join(''));
+put('#logs',[['forge','Dec 18, 2026','The forge gets heavier',"Every hammer hit now throws sparks. Maren's work should feel like work.",'Heavier swings, a longer ring after each strike, and a forge that glows brighter the longer she stays at it.'],['map','Dec 11, 2026','Ashen Peaks region pass','New ridges above the crater, and a path that does not forgive a wrong step.','The climb now reads from below, so you can plan it before you start.'],['combat','Dec 4, 2026','Tighter dodges','The step now answers the swing. Read it, or burn.','A late dodge should feel like your mistake, never the game’s.']].map(([f,d,h,p,more],i)=>`<article class="log"><div class="fr r43">${pic('v12-devlog-'+f,1080,810,h+' — concept art',`v12-devlog-${f}.webp 1080w`,'(max-width:640px) 112px,280px')}</div><div><small>${d}${i?'':' · Latest'}</small><h3>${h}</h3><p>${p}</p><details><summary>Read more</summary><p>${more}</p></details></div></article>`).join(''));
 put('#faq',[['When does EMBERFALL release?','19 March 2027 — in the concept. The game is fictional; the craft is real.'],['Which platforms?','PC, PS5 and Xbox in the concept. The chips above are demo labels; nothing is in production.'],['Is there co-op?','The concept is single-player first, with drop-in co-op to defend the last wall together.'],['Is there a playable demo?','No. This site, the trailer and the clips are the whole concept. There is no game to download.'],['What do the editions include?','Three concept editions — Wanderer, Warden and Last Ember. Prices are concept pricing; nothing can be bought.']].map(([q,a])=>`<details name="faq" class="card"><summary>${q}</summary><p>${a}</p></details>`).join(''));
 $('#form').onsubmit=e=>{e.preventDefault();const m=$('#mail');if(!m.value||!m.checkValidity()){$('#msg').textContent='Enter a full email address, like name@example.com.';if(G&&!calm)G.fromTo(m,{x:-8},{x:0,ease:'elastic.out(1,.3)'});return}tick(660);$('#form button i').textContent='Added ✓';$('#msg').textContent='This is a demo: your email was not stored or sent.'};
 
 /* shell */
 $$('video[data-v]').forEach(v=>vo.observe(v));
 new IntersectionObserver(([e])=>$('header').classList.toggle('on',!e.isIntersecting),{threshold:.15}).observe($('#top'));
-new IntersectionObserver(([e])=>$('#hw').style.opacity=e.isIntersecting?.35:1).observe($('#wish'));
+new IntersectionObserver(([e])=>$('#hw').classList.toggle('here',e.isIntersecting)).observe($('#wish'));
 const ch=[['story','Story'],['play','Play'],['world','World'],['heroes','Heroes'],['media','Media'],['ed','Editions']];
 put('#rail',ch.map(([i,n])=>`<a href="#${i}"><span>${n}</span></a>`).join(''));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('#rail a,header nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});ch.forEach(c=>co.observe($('#'+c[0])));
@@ -571,7 +747,7 @@ G.matchMedia().add('(min-width:1025px) and (min-height:760px)',()=>{ScrollTrigge
 $$('section:not(.hero) .k').forEach(e=>G.fromTo(e,{x:-24,opacity:0},{x:0,opacity:1,scrollTrigger:{trigger:e,start:'top 92%',once:true},clearProps:'opacity,transform'}));
 $$('#trailer .fr,#world .fr,#stage .fr,#region .fr').forEach(e=>G.fromTo(e,{clipPath:'inset(6% 4% 6% 4%)',scale:.97},{clipPath:'inset(0% 0% 0% 0%)',scale:1,scrollTrigger:{trigger:e,start:'top 88%',once:true},clearProps:'clipPath,transform'}));
 $$('#beasts img,#roster img,.log img').forEach(e=>G.fromTo(e,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:e,start:'top bottom',end:'top 35%',scrub:.6}}));
-G.to('#ed>img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'#ed',start:'top bottom',end:'bottom top',scrub:true}});
+G.to('#ed>picture>img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'#ed',start:'top bottom',end:'bottom top',scrub:true}});
 G.fromTo('#matrix tr',{opacity:0,x:-18},{opacity:1,x:0,stagger:.05,scrollTrigger:{trigger:'#matrix',start:'top 90%',once:true},clearProps:'opacity,transform'});
 G.fromTo('#count',{scale:.94,opacity:0},{scale:1,opacity:1,scrollTrigger:{trigger:'#count',start:'top 90%',once:true},clearProps:'opacity,transform'});
 $$('.seg i.f').forEach((e,i)=>G.fromTo(e,{scaleX:0,transformOrigin:'left'},{scaleX:1,delay:(i%5)*.06,scrollTrigger:{trigger:e,start:'top 94%',once:true},clearProps:'transform'}));
@@ -775,6 +951,60 @@ document.addEventListener('keydown',e=>{
    if(r.bottom>0&&r.top<innerHeight){e.preventDefault();v.paused?v.play().catch(()=>{}):v.pause()}}}
  else if(e.key==='Escape'){const v=scr&&scr.querySelector('video:not(.preview)');
   if(v&&!v.paused)v.pause()}});
+})();
+</script>
+
+<script>
+/* ===== v12-ultra2 ===== */
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const amb=window.__amb;
+/* dock shrinks while scrolling deep, expands near top / on focus */
+const dock=$('.dock');
+if(dock){let tick=false;const upd=()=>{dock.classList.toggle('mini',scrollY>700);tick=false};
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});upd();
+ dock.addEventListener('focus',()=>dock.classList.remove('mini'))}
+/* EQ bars idle-wave when music is off (real analyser takes over when playing) */
+(function idle(t){requestAnimationFrame(idle);if(!amb||!amb.paused)return;
+ $$('.eqm').forEach(g=>[...g.children].forEach((b,i)=>{b.style.transform=`scaleY(${.22+.16*Math.sin(t/420+i*1.4)})`}))})(0);
+/* ambient videos: tap chip for sound, one at a time, music ducks */
+const chips=[];
+$$('video[data-v]').forEach(v=>{const fr=v.closest('.fr');if(!fr||fr.id==='screen')return;
+ const c=document.createElement('button');c.type='button';c.className='vchip';
+ c.textContent='♪ Tap for sound';c.setAttribute('aria-label','Play this clip with sound');
+ fr.append(c);chips.push([v,c]);
+ c.onclick=()=>{const on=v.dataset.sound==='1';
+  chips.forEach(([ov,oc])=>{if(ov!==v){ov.muted=true;delete ov.dataset.sound;oc.classList.remove('on');oc.textContent='♪ Tap for sound'}});
+  if(on){v.muted=true;delete v.dataset.sound;c.classList.remove('on');c.textContent='♪ Tap for sound';window.__duck&&window.__duck(false)}
+  else{if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.muted=false;v.dataset.sound='1';
+   c.classList.add('on');c.textContent='♪ Sound on';window.__duck&&window.__duck(true);
+   v.play().catch(()=>{})}}});
+/* tab switch resets its chip */
+$$('#tabs button').forEach(b=>b.addEventListener('click',()=>{const v=$('#tabv');
+ if(v){v.muted=true;delete v.dataset.sound;const c=v.closest('.fr')?.querySelector('.vchip');
+  if(c){c.classList.remove('on');c.textContent='♪ Tap for sound'}}}));
+
+/* khint only near hero; dock auto-hide on scroll down, back on up/idle */
+const kh=$('#khint');let lastY=scrollY,idleT;
+const dockEl=$('.dock');
+addEventListener('scroll',()=>{const y=scrollY;
+ if(kh)kh.classList.toggle('off',y>innerHeight*.8);
+ if(dockEl&&!calm){if(y>700&&y-lastY>6)dockEl.classList.add('hide');
+  else if(lastY-y>6||y<=700)dockEl.classList.remove('hide');
+  clearTimeout(idleT);idleT=setTimeout(()=>dockEl.classList.remove('hide'),1600)}
+ lastY=y},{passive:true});
+/* paused ambient videos get a visible play badge */
+$$('video[data-v]').forEach(v=>{const fr=v.closest('.fr');if(!fr||fr.id==='screen')return;
+ const s=document.createElement('span');s.className='vstate';s.textContent='▶';s.setAttribute('aria-hidden','true');
+ fr.append(s);const upd=()=>s.classList.toggle('on',!v.paused);
+ v.addEventListener('play',upd);v.addEventListener('pause',upd);upd()});
+
+/* phone rail progress bars */
+$$('.rail').forEach(r=>{const p=document.createElement('div');p.className='railprog';p.setAttribute('aria-hidden','true');
+ p.innerHTML='<i></i>';r.after(p);const bar=p.firstChild;
+ const upd=()=>{const max=r.scrollWidth-r.clientWidth;const vis=max>0?r.clientWidth/r.scrollWidth:1;
+  const x=max>0?r.scrollLeft/max:0;bar.style.transform=`translateX(${x*(1-vis)*100}%) scaleX(${vis})`};
+ r.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()});
 })();
 </script>
 </body></html>
