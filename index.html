@@ -583,7 +583,6 @@ if(i.parentNode.tagName=='PICTURE')i.parentNode.querySelectorAll('source').forEa
 #band{max-width:none;padding-inline:0}#band>.k,#band>h2,#band>.syn,#band>.bandrow{padding-inline:clamp(16px,6vw,96px)}
 #band .fr{-webkit-mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000);mask-image:linear-gradient(#0000,#000 14%,#000 84%,#0000)}#band .tick{display:none}
 h2{font-size:clamp(32px,9vw,54px);overflow-wrap:break-word}
-.hzbar{display:none}
 @media(min-width:861px){
  main>section.w,main>section#ed>.w{padding-block:160px}
  main>section>h2,#ed h2{font-size:clamp(56px,7.6vw,10rem);line-height:1;max-width:14ch}
@@ -599,8 +598,8 @@ h2{font-size:clamp(32px,9vw,54px);overflow-wrap:break-word}
  main>#media.hz{max-width:none;overflow:clip;min-height:100svh;padding:76px 0 20px}
  #media.hz>.k,#media.hz>h2,#media.hz>.row{padding-inline:5vw}#media.hz>h2{font-size:clamp(40px,4.6vw,84px);max-width:none}
  #media.hz #gal{display:flex;flex-wrap:nowrap;width:max-content;gap:28px;padding:0 5vw}
- #media.hz #gal>button{width:max(300px,min(46vw,calc((100svh - 390px)*4/3)));flex:none}
- #media.hz .hzbar{display:block;height:2px;margin:18px 5vw 0;background:var(--e);transform-origin:left;transform:scaleX(0)}
+ #media.hz #gal>button{width:max(300px,min(38vw,calc((100svh - 390px)*4/3)));flex:none}
+ #media.hz .galhud{margin:14px 5vw 0}
 }
 .cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--e);pointer-events:none;z-index:60;mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){.bridge,.cur{display:none}}
@@ -609,25 +608,29 @@ h2{font-size:clamp(32px,9vw,54px);overflow-wrap:break-word}
 <a class="skip" href="#trailer">Skip to trailer</a>
 <header><a class="logo" href="#top" aria-label="EMBERFALL — back to top"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="dia" d="M12 1 23 12 12 23 1 12Z"/><path class="fl" d="M12 5.5c.8 3-3 4.4-3 7.4a3.4 3.4 0 0 0 6.8 0c0-1.5-.8-2.4-1.5-3.5-.3 1-.8 1.6-1.4 2 .4-2.2-.1-4.2-.9-5.9Z"/></svg><b>EMBER<em>FALL</em></b></a><nav><a href="#story">Story</a><a href="#play">Play</a><a href="#world">World</a><a href="#heroes">Heroes</a><a href="#media">Media</a><a href="#ed">Editions</a></nav><span class="hact"><a class="b pr" id="hw" href="#wish"><i>Wishlist</i></a></span><div id="bar"></div></header>
 <nav id="rail" aria-label="Chapters"></nav>
+<svg id="fx" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="flame" x="-20%" y="-70%" width="140%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".07 .028" numOctaves="3" seed="4" result="n"><animate attributeName="baseFrequency" dur="1.9s" values=".07 .028;.078 .04;.064 .022;.07 .028" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <main>
 <section class="hero" id="top"><picture><source media="(max-width:640px)" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-hero-phone.webp" width="864" height="1536"><source media="(max-width:1024px)" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-hero-tablet.webp" width="1536" height="2048"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-hero-wide.webp" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-hero-wide.webp 2048w" sizes="100vw" width="2048" height="1152" fetchpriority="high" alt="A lone warrior on a ridge facing a dying red sun"></picture>
-<div class="grain" aria-hidden="true"></div><div class="w"><p class="k">A fictional action-RPG concept</p><h1>EMBERFALL</h1><div class="rule" aria-hidden="true"></div><q>The sun is dying. Walk toward it.</q>
+<div class="grain" aria-hidden="true"></div><div class="w"><p class="k">A fictional action-RPG concept</p><div class="firewrap"><span class="flame" aria-hidden="true">EMBERFALL</span><h1>EMBERFALL</h1></div><div class="rule" aria-hidden="true"></div><q>The sun is dying. Walk toward it.</q>
 
 <div class="row"><button class="b pr" id="watch"><i>▶ Watch Trailer</i></button></div>
 </div><p class="bridge" aria-hidden="true">Watch the sun go out.</p><div class="cue" aria-hidden="true">Scroll<i></i></div></section>
 <div class="strip"><p>One road. Three regions. No sunrise.</p><div class="row chips-row"><span class="chip">Action-RPG</span><span class="chip">Single-player + co-op</span><span class="chip">3 regions</span><span class="chip">PC</span><span class="chip">PS5</span><span class="chip">XBOX</span></div><div class="row"><a class="b" href="#wish"><i>Wishlist</i></a><button class="b snd"><i>♪ Sound</i></button></div><p class="k">19 March 2027 · fictional concept</p><div id="cd"></div>
 <p><a id="gc" target="_blank" rel="noopener">Add launch date</a> · <a id="ics" download="emberfall.ics">Calendar file</a></p></div>
 <div class="mq" aria-label="Three regions, one road, no way back"><div id="mq"></div></div>
-<section class="w" id="trailer"><p class="k">01 — Trailer</p><h2>Watch the sun go out.</h2><div id="player"><p class="th" aria-hidden="true">The sun is dying</p><div id="tframe"><video id="tv" muted playsinline preload="none" tabindex="0" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/trailer-v13-poster.webp" width="1280" height="720" aria-label="EMBERFALL story trailer, fictional concept. Space to play or pause."></video><button type="button" id="tsnd" aria-pressed="false">♪ Tap for sound</button><div id="tend" hidden><button type="button" class="b pr" id="again"><i>↻ Watch again</i></button><a class="b" href="#wish"><i>Wishlist</i></a></div><i id="tline" aria-hidden="true"></i></div><p class="tcap">Story trailer · 0:48 · fictional concept · demo</p></div><p class="syn">One story, cut like a real game reveal. It opens under a dying sun, passes the ember castle city, finds the knight and the archer, wakes the World-Eater, and gathers five heroes under one name: EMBERFALL. It plays on its own as you scroll. Tap for sound when you want to hear it.</p></section>
+<section class="w" id="trailer"><p class="k">01 — Trailer</p><h2>Watch the sun go out.</h2><div id="player"><p class="th" aria-hidden="true">The sun is dying</p><div id="tframe"><video id="tv" muted playsinline preload="none" tabindex="0" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/trailer-v13-poster.webp" width="1280" height="720" aria-label="EMBERFALL story trailer, fictional concept. Tap for sound. Space to play or pause."></video><button type="button" id="tsnd" aria-pressed="false">♪ Tap for sound</button><div id="tend" hidden><button type="button" class="b pr" id="again"><i>↻ Watch again</i></button><a class="b" href="#wish"><i>Wishlist</i></a></div><i id="tline" aria-hidden="true"></i></div><p class="tcap">Story trailer · 0:48 · fictional concept · demo</p></div><p class="syn">One story, cut like a real game reveal. It opens under a dying sun, passes the ember castle city, finds the knight and the archer, wakes the World-Eater, and gathers five heroes under one name: EMBERFALL. It plays on its own as you scroll. Tap for sound when you want to hear it.</p></section>
 <section id="story"><div class="stick"><p class="k">02 — Story</p><h2>The road to the last light.</h2><div class="fr" id="beats"></div><p class="k" id="bn">01/03</p><div class="seg big" id="bseg" aria-hidden="true"><i class="f"></i><i></i><i></i></div><p class="k" id="bmeta">I — The dying sun</p></div></section>
 <section class="w" id="play"><p class="k">03 — Play</p><h2>Fight, forge, survive the dark</h2><p>Three ways through the dying light.</p><div class="g c2"><div><div class="row" id="tabs"></div><div id="tabtext" aria-live="polite"></div></div><div class="fr sq"><video id="tabv" data-v muted loop playsinline preload="none" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-gallery-shot-coast.webp" aria-label="Gameplay concept loop"></video></div></div><div class="g c3" id="feat" style="margin-top:24px"></div></section>
-<section class="w" id="band"><p class="k">Interlude · concept loop</p><h2>The Ashbound are coming</h2><p class="syn">They were wardens once, before the ash took them. Now the whole army walks toward the last light — and the road home runs straight through them.</p><div class="fr r169"><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i><video data-v data-src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/veo-army.mp4" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-band-wide.webp" muted loop playsinline preload="none" aria-label="The Ashbound army marching"></video><div class="bandcap"><b>The Ashbound army, beneath a dying sun</b><span>The Ashbound march · concept</span></div></div><div class="bandrow"><span>One army</span><span>Three regions</span><span>No sunrise</span><span>Hold the last wall</span></div></section>
+<section class="w" id="band"><p class="k">Interlude · concept loop</p><h2>The Ashbound are coming</h2><p class="syn">They were wardens once, before the ash took them. Now the whole army walks toward the last light — and the road home runs straight through them.</p><div class="fr r169"><i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i><video data-v data-src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/army-loop.mp4" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-band-wide.webp" muted loop playsinline preload="none" aria-label="The Ashbound army marching"></video><div class="bandcap"><b>The Ashbound army, beneath a dying sun</b><span>The Ashbound march · concept</span></div></div><div class="bandrow"><span>One army</span><span>Three regions</span><span>No sunrise</span><span>Hold the last wall</span></div></section>
 <div class="scene"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-world-coast.webp" width="1920" height="1080" loading="lazy" decoding="async" alt=""><p>Walk toward the dying sun</p></div>
 <section class="w" id="world"><p class="k">04 — World</p><h2>One road. Three dying lands.</h2><p>Every region is dying differently. Choose where to look first.</p>
 <div class="g wsplit"><div><div class="fr map" id="map"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-map.webp" srcset="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-map.webp 1920w" sizes="(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(50vw - 38px),(min-width:1600px) 676px,594px" width="1920" height="1200" loading="lazy" alt="Painted map of the three regions"></div><div class="seg big" id="regseg" style="margin-top:14px" aria-hidden="true"><i class="f"></i><i></i><i></i></div></div><div id="region" aria-live="polite"></div></div><h3 id="count" style="margin-top:24px"><b data-n="3">3</b> regions · <b data-n="5">5</b> heroes · <b data-n="1">1</b> road</h3></section>
+<div class="livemap fr"><video data-v="1" data-src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v15-map.mp4" poster="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-map.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="Living map: a glowing ember route drawing itself across the land"></video></div>
 <section class="w" id="lands"><p class="k">The road</p><h2>Walk the dying lands.</h2><article class="land" style="--i:0"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-world-coast.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Drowned Coast under a dying sky"><div><p class="k">Land 01 · Drowned Coast</p><h3>Where the fleet burned</h3><p>The tide still carries black sand over the wrecks. Under the grey water the sunken forges keep smoking, and the Cinder Brute carries one on its back. Mother Maren and Bram Holt call this shore home.</p></div></article><article class="land" style="--i:1"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-world-peaks.webp" width="1560" height="975" loading="lazy" decoding="async" alt="Ashen Peaks under a dying sky"><div><p class="k">Land 02 · Ashen Peaks</p><h3>Where the Beast waits</h3><p>Snow turned to ash and nothing grows in the crater shadow. Kael Riven walked out of it once. The road leads him back, toward an eye that opened when the sun began to die.</p></div></article><article class="land" style="--i:2"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v12-world-vale.webp" width="1560" height="975" loading="lazy" decoding="async" alt="Fogbound Vale under a dying sky"><div><p class="k">Land 03 · Fogbound Vale</p><h3>Where the fog hunts</h3><p>Voices in the mist remember your name. Sera Vane hunts here in silence, and Ilya Fen lifts her lantern to show what the fog is hiding.</p></div></article></section>
+<div class="emq" aria-hidden="true"><div><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span></div></div>
 <section class="w" id="best"><p class="k">05 — Bestiary</p><h2>The dark learned your name.</h2><div class="rail" id="beasts"></div><small>Swipe to see all three</small></section>
 <section class="w" id="heroes"><p class="k">06 — Heroes</p><h2>Five walked out. None came back the same.</h2><div class="g split" id="stage" aria-live="polite"></div><div class="rail" id="roster" style="margin-top:24px"></div></section>
+<div class="emq" aria-hidden="true"><div><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span><span>Drowned Coast</span><span>Ashen Peaks</span><span>Fogbound Vale</span></div></div>
 <section class="w" id="media"><p class="k">07 — Media</p><h2>The world, in stills</h2><div class="row" id="filters"></div><div class="g" id="gal"></div></section>
 <div class="scene"><img src="https://sajidmahmud24k-ai.github.io/neonforge-game-portfolio/assets/v14-forge.webp" width="1920" height="1080" loading="lazy" decoding="async" alt=""><p>Every blade I make remembers the sun.</p></div>
 <section class="w" id="how"><p class="k">08 — How to play</p><h2>The road asks three things of you</h2><div class="g" id="asks"></div><div class="req"><span><b>60 fps</b>Concept target · PC · demo</span><span><b>16 GB</b>RAM · concept target</span><span><b>SSD</b>Storage · concept target</span></div></section>
@@ -648,6 +651,9 @@ const btn=(t,a='',c='')=>`<button type="button" class="b ${c}" ${a}><i>${t}</i><
 const pic=(f,w,h,alt,set='',sizes='',style='')=>`<img src="${f}.webp" ${set?`srcset="${set}" sizes="${sizes}"`:''} width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async" style="${style}">`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,G=window.gsap;
 const save=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType));
+const PORT={kael:['v14-hero-phone-kael',864,1536],sera:['sera',1000,1333],maren:['v14-maren',1152,1536],ilya:['v14-ilya',1152,1440],bram:['v14-bram',1152,2048]};
+const NEW=f=>['maren','ilya','bram'].includes(f),POSTER=f=>NEW(f)?'v14-'+f:'v12-stage-'+f;
+const SND=/(v13-knight|v13-archer|v15-maren|v15-ilya|v15-bram)\.mp4/; /* only clips with an audio track get a sound button */
 const S3='(max-width:640px) calc(50vw - 20px),(max-width:1024px) calc(33.34vw - 25px),(min-width:1600px) 450px,398px';
 
 /* sound */
@@ -662,11 +668,10 @@ $$('.snd').forEach(b=>b.onclick=()=>{off=!amb.paused;unlock();if(off)amb.pause()
 
 /* one video at a time */
 const seen=new Map;let trailing=false,previewing=false;
-function pick(){const lim=(fine&&innerWidth>1024)?2:1;const ranked=[...seen].filter(([,r])=>r>.3).sort((a,b)=>((b[0].dataset.sound?9:0)+b[1])-((a[0].dataset.sound?9:0)+a[1])).slice(0,lim).map(([v])=>v);$$('video[data-v]').forEach(v=>{if(ranked.includes(v)&&!trailing&&!previewing&&!calm&&!save&&!document.hidden){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})}
+function pick(){const lim=(fine&&innerWidth>1024)?2:1;const ranked=[...seen].filter(([v,r])=>v.isConnected&&r>.3).sort((a,b)=>((b[0].dataset.sound?9:0)+b[1])-((a[0].dataset.sound?9:0)+a[1])).slice(0,lim).map(([v])=>v);$$('video[data-v]').forEach(v=>{if(ranked.includes(v)&&!trailing&&!previewing&&!calm&&!save&&!document.hidden){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})}
 const vo=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.intersectionRatio));pick()},{threshold:[0,.3,.6,.9]});
 document.addEventListener('visibilitychange',()=>{pick();if(document.hidden)ac?.suspend();else ac?.resume()});
 if(!calm&&!save){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,preload:'metadata'});v.dataset.v=1;v.dataset.src=B+(innerWidth<=640?'hero-portrait.mp4':'hero-desk.mp4');v.poster=B+(innerWidth<=640?'v14-hero-phone.webp':'v14-hero-wide.webp');v.setAttribute('aria-hidden','true');v.addEventListener('canplay',()=>v.classList.add('on'),{once:true});$('#top').insertBefore(v,$('#top .grain'))}
-if(!calm){const hero=$('#top'),n=innerWidth<=640?10:16;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='ember';const z=2+Math.random()*3;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*7}s;animation-delay:${-Math.random()*10}s`;hero.append(s)}}
 
 /* countdown + calendar */
 const end=new Date(2027,2,19);
@@ -683,8 +688,10 @@ const tstate=()=>{const on=!tv.paused&&!tv.ended;trailing=on;window.__tr=on;wind
 ['play','pause','ended','volumechange'].forEach(e=>tv.addEventListener(e,tstate));tv.addEventListener('volumechange',tlabel);
 tv.addEventListener('ended',()=>{tend.hidden=false;tsnd.hidden=true});tv.addEventListener('play',()=>{tend.hidden=true;tsnd.hidden=false});
 tv.addEventListener('timeupdate',()=>{if(tv.duration)$('#tline').style.transform=`scaleX(${tv.currentTime/tv.duration})`});
-tsnd.onclick=()=>{tv.muted=!tv.muted;if(!tv.muted&&tv.paused&&!tv.ended){tuser=false;tplay()}};
-tv.onclick=()=>{if(tv.paused){tuser=false;tplay()}else{tuser=true;tv.pause()}};
+let vfade=0;const fadeTo=(to,done)=>{cancelAnimationFrame(vfade);const from=tv.volume,t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/420));try{tv.volume=from+(to-from)*k}catch(e){}if(k<1)vfade=requestAnimationFrame(f);else done&&done()};vfade=requestAnimationFrame(f)};
+const tsound=()=>{if(tv.ended)return;if(tv.paused){tuser=false;tv.muted=false;tv.volume=1;tplay()}else if(tv.muted){tv.volume=0;tv.muted=false;fadeTo(1)}else fadeTo(0,()=>{tv.muted=true;tv.volume=1})};
+window.__tpp=()=>{if(tv.paused){tuser=false;tplay()}else{tuser=true;tv.pause()}};
+tsnd.onclick=tv.onclick=tsound;
 $('#again').onclick=()=>{tuser=false;tv.currentTime=0;tplay()};
 $('#watch').onclick=()=>$('#trailer').scrollIntoView();
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!save&&!calm){tload();tv.preload='auto';o.disconnect()}},{rootMargin:'700px'}).observe($('#tframe'));
@@ -692,13 +699,13 @@ new IntersectionObserver(([e])=>{tin=e.intersectionRatio>=.5;if(!tin)tv.pause();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)tv.pause();else if(tin&&!tuser&&!tv.ended&&!calm&&!save)tplay()});
 
 /* story */
-put('#beats',[['A dead sun hangs over a burning world.','The Ashbound army beneath a dying sun'],['Three regions. One road. No way back.','A single road crossing a ruined land toward the horizon'],['Carry the last ember home.','A traveller shielding a small ember in both hands']].map(([t,a],i)=>`<div class="beat ${i?'':'on'}"><img src="${['v14-story-army','v14-story-road','v12-story3'][i]}.webp" alt="${a}" loading="lazy" onload="this.width=this.naturalWidth;this.height=this.naturalHeight"><p>${t}</p></div>`).join(''));
+put('#beats',[['A dead sun hangs over a burning world.','The Ashbound army beneath a dying sun'],['Three regions. One road. No way back.','A single road crossing a ruined land toward the horizon'],['Carry the last ember home.','A traveller shielding a small ember in both hands']].map(([t,a],i)=>`<div class="beat ${i?'':'on'}"><img src="${['v14-story-army','v14-story-road','v12-story3'][i]}.webp" alt="${a}" loading="lazy" style="--fx:${[30,26,50][i]}%" onload="this.width=this.naturalWidth;this.height=this.naturalHeight"><p>${t}</p></div>`).join(''));
 
 /* play */
 const tabs=[['Explore','Walk the dying world','Every ridge you see, you can climb. No walls. No loading. Just the road.','explore-sq','v12-gallery-shot-coast',['Climb, glide and ride across three regions','No loading screens on the one road','If you can see a ridge, you can stand on it']],['Fight','Fight the Ashbound','Read the shoulder, answer with fire, and never let them surround you.','fight-sq','v12-gallery-fight-kael',['Every enemy telegraphs its swing','Step through the swing, never around it','Answer with ember, once, where it matters']],['Hunt','Hunt what the fire left','Track it through the ash. Learn its weakness. Strike once, where it matters.','sera-sq','v12-gallery-sera-hunt',['Track it through the ash and fog','Learn the weakness before you strike','Some things are endured, not fought']]];
 function tab(i,anim=true){const t=tabs[i],v=$('#tabv');$$('#tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',n==i));$('#tabtext').innerHTML=`<small>0${i+1}/03</small><h3>${t[1]}</h3><p>${t[2]}</p><ul>${t[5].map(x=>`<li>${x}</li>`).join('')}</ul>`;v.pause();v.poster=B+t[4]+'.webp';v.dataset.src=B+t[3]+'.mp4';v.removeAttribute('src');v.load();pick();if(anim&&G&&!calm)G.fromTo('#tabtext',{y:18,opacity:0},{y:0,opacity:1,duration:.5,clearProps:'opacity,transform'})}
 put('#tabs',tabs.map(t=>btn(t[0])).join(''));$$('#tabs button').forEach((b,i)=>b.onclick=()=>{tick();tab(i)});tab(0,false);
-put('#feat',[['explore-loop','v12-gallery-shot-coast','Walk the dying world','Climb, glide and ride across three regions with no loading screens — if you can see a ridge, you can stand on it.'],['fight-loop','v12-gallery-fight-kael','Fight the Ashbound','Every enemy telegraphs. Watch the shoulder, step through the swing, and answer with ember.'],['veo-beast-eye','v12-beast-eye','Face the Beast','Some things cannot be fought, only endured — until you learn their weakness.']].map(([v,po,h,p])=>`<article class="card"><div class="fr r169"><video data-v data-src="${v}.mp4" poster="${po}.webp" muted loop playsinline preload="none" aria-label="${h}"></video><span class="ovl tl">In the world</span></div><h3>${h}</h3><p>${p}</p></article>`).join(''));
+put('#feat',[['explore-loop','v12-gallery-shot-coast','Walk the dying world','Climb, glide and ride across three regions with no loading screens — if you can see a ridge, you can stand on it.'],['fight-loop','v12-gallery-fight-kael','Fight the Ashbound','Every enemy telegraphs. Watch the shoulder, step through the swing, and answer with ember.'],['feat-beast','v12-beast-eye','Face the Beast','Some things cannot be fought, only endured — until you learn their weakness.']].map(([v,po,h,p])=>`<article class="card"><div class="fr r169"><video data-v data-src="${v}.mp4" poster="${po}.webp" muted loop playsinline preload="none" aria-label="${h}"></video><span class="ovl tl">In the world</span></div><h3>${h}</h3><p>${p}</p></article>`).join(''));
 
 /* world */
 const regs=[['coast','Drowned Coast','Cinder Brute','Black sand, cold tide, and the wrecks of a fleet that burned at anchor. Sunken forges still smoke beneath the grey water.',24,68],['peaks','Ashen Peaks','Beast','The Beast sleeps where the snow turned to ash. Nothing grows in its shadow, and the wind carries cinders instead of snow.',54,28],['vale','Fogbound Vale','Ash Wraith','Voices in the mist remember your name. The fog learned to wear a shape, and it hunts by sound.',74,60]];
@@ -713,25 +720,31 @@ put('#beasts',[['eye','The Beast','World-eater · Ashen Peaks','It opened its ey
 const H=[
 ['kael','Kael Riven','Ashbound Warden','Ashen Peaks','tired, kind, unbreakable','#FF7A2F','I walked out of the ash. I can walk back in.',['Ashbound Oath','He stands firmer each time he falls.','Emberbrand','His blade catches fire — and so does everything it touches.','Walk Toward the Sun','He charges through flame and clears the road for everyone behind him.'],[92,64,80,70],'Emberbrand greatsword','The Beast','v13-knight'],
 ['sera','Sera Vane','Ash Hunter','Fogbound Vale','quiet, patient, merciless','#7FA8A0','The ash took my home. I take it back, one hunt at a time.',["Hunter's Mark",'She marks her prey, and every strike after that bites deeper.','Cinderstep','She vanishes in cinders and reappears behind the foe.','Strike With Fire','Both axes ignite and tear through the line.'],[84,88,58,66],'Twin ash axes','Ash Wraith','v13-archer'],
-['maren','Mother Maren','Forge-Keeper','Drowned Coast','warm, stubborn, tireless','#C9A04A','Every blade I make remembers the sun.',["Forge-Keeper's Hands",'She mends broken steel in the middle of battle.','Quench','She quenches the fire that guards the Ashbound — and slows them in the ash.','The Last Forging',"She strikes the anvil once, and every ally's weapon catches fire."],[66,44,78,88],'Forge hammer','Ash Wraith','veo2-maren'],
-['ilya','Ilya Fen','Ember Scout','Fogbound Vale','young, brave, bright','#E8B34B','I carry the last light. I am not afraid of the dark.',['Blueflame Sense','Her lantern reveals what hides in the fog.','Ember Arrow','She looses a burning arrow that lights the dark where it lands.','Dawn Volley','A sky of ember arrows falls like the first light returning.'],[62,91,48,74],'Ashwood longbow + ember lantern','Cinder Brute','veo2-ilya'],
-['bram','Bram Holt','Captain of the Last Wall','Drowned Coast','steady, loyal, immovable','#d96a55','The wall stands while I stand.',['Hold the Wall','Behind his shield, no ally falls.','Shield of Cinders','His shield drinks the fire meant for the line behind him.','The Last Wall Stands','For one shining moment, the wall cannot break — and neither can he.'],[78,50,95,72],'Oathkeeper greatsword + tower shield','The Beast','veo2-bram']];
-function stage(i){const[f,n,t,home,words,c,q,a,st,w,prey]=H[i];const e=put('#stage',`<div class="fr r43">${pic('v12-stage-'+f,1200,900,n+', '+t+', ready for battle',`v12-stage-${f}.webp 1200w`,'(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(100vw - 48px),(min-width:1600px) 776px,684px')}</div><div><small>0${i+1}/05 · ${home}</small><h3>${n} — ${t}</h3><q>${q}</q>${[0,2,4].map((k,x)=>`<p><span class="ability"><b style="color:${c}">${a[k]}</b><span class="chip">${['Passive','Skill','Ultimate'][x]}</span></span>${a[k+1]}</p>`).join('')}${['Power','Speed','Guard','Resolve'].map((l,k)=>`<div class="stat">${l}<s style="width:${st[k]}%"></s>${st[k]}</div>`).join('')}<p><small>${w} · Prey: ${prey}</small></p></div>`);e.style.setProperty('--c',c);if(G&&!calm){G.fromTo('#stage>*',{opacity:0,y:20},{opacity:1,y:0,stagger:.08,duration:.7,clearProps:'opacity,transform'});G.fromTo('#stage s',{scaleX:0},{scaleX:1,duration:.9,clearProps:'transform'})}}
-function meet(i){const[f,n,t,,,c,q,,,,,v]=H[i];tick(300);stage(i);const d=$('#dlg');d.style.setProperty('--c',c);put('#dbody',`<h3>${n} — ${t}</h3><q>${q}</q>${pic(['ilya','bram','maren'].includes(f)?'v14-'+f:f,1000,[1333,1333,1333,1250,1777][i],n+' portrait','','','max-height:40svh;object-fit:contain')}<video src="${B+v}.mp4" poster="${B}v12-stage-${f}.webp" muted loop playsinline controls ${calm||save?'preload="none"':'autoplay'} aria-label="${n} in motion"></video>`);trailing=true;pick();d.showModal()}
-$('#dlg').onclose=()=>{$('#dbody').innerHTML='';trailing=false;pick()};
-put('#roster',H.map(([f,n,t,home,words,c],i)=>`<article class="card" style="--c:${c}"><div class="fr r45" data-pv="${H[i][11]}">${pic(['ilya','bram','maren'].includes(f)?'v14-'+f:f,1000,[1333,1333,1333,1250,1777][i],n+', '+t,'','','--fy:'+[18,18,18,18,8][i]+'%')}</div><small>0${i+1}/05 · ${home}</small><h3>${n}</h3><small>${t}</small><p>${words}</p>${btn('Meet '+n.replace('Mother ','').split(' ')[0])}</article>`).join(''));$$('#roster button').forEach((b,i)=>b.onclick=()=>meet(i));stage(0);
+['maren','Mother Maren','Forge-Keeper','Drowned Coast','warm, stubborn, tireless','#C9A04A','Every blade I make remembers the sun.',["Forge-Keeper's Hands",'She mends broken steel in the middle of battle.','Quench','She quenches the fire that guards the Ashbound — and slows them in the ash.','The Last Forging',"She strikes the anvil once, and every ally's weapon catches fire."],[66,44,78,88],'Forge hammer','Ash Wraith','v15-maren'],
+['ilya','Ilya Fen','Ember Scout','Fogbound Vale','young, brave, bright','#E8B34B','I carry the last light. I am not afraid of the dark.',['Blueflame Sense','Her lantern reveals what hides in the fog.','Ember Arrow','She looses a burning arrow that lights the dark where it lands.','Dawn Volley','A sky of ember arrows falls like the first light returning.'],[62,91,48,74],'Ashwood longbow + ember lantern','Cinder Brute','v15-ilya'],
+['bram','Bram Holt','Captain of the Last Wall','Drowned Coast','steady, loyal, immovable','#d96a55','The wall stands while I stand.',['Hold the Wall','Behind his shield, no ally falls.','Shield of Cinders','His shield drinks the fire meant for the line behind him.','The Last Wall Stands','For one shining moment, the wall cannot break — and neither can he.'],[78,50,95,72],'Oathkeeper greatsword + tower shield','The Beast','v15-bram']];
+function stage(i){const[f,n,t,home,words,c,q,a,st,w,prey]=H[i];const e=put('#stage',`<div class="fr r43">${pic(POSTER(f),NEW(f)?PORT[f][1]:1200,NEW(f)?PORT[f][2]:900,n+', '+t+', ready for battle',`${POSTER(f)}.webp ${NEW(f)?PORT[f][1]:1200}w`,'(max-width:640px) calc(100vw - 32px),(max-width:1024px) calc(100vw - 48px),(min-width:1600px) 776px,684px',NEW(f)?'--fy:18%':'')}</div><div><small>0${i+1}/05 · ${home}</small><h3>${n} — ${t}</h3><q>${q}</q>${[0,2,4].map((k,x)=>`<p><span class="ability"><b style="color:${c}">${a[k]}</b><span class="chip">${['Passive','Skill','Ultimate'][x]}</span></span>${a[k+1]}</p>`).join('')}${['Power','Speed','Guard','Resolve'].map((l,k)=>`<div class="stat">${l}<s style="width:${st[k]}%"></s>${st[k]}</div>`).join('')}<p><small>${w} · Prey: ${prey}</small></p></div>`);e.style.setProperty('--c',c);if(G&&!calm){G.fromTo('#stage>*',{opacity:0,y:20},{opacity:1,y:0,stagger:.08,duration:.7,clearProps:'opacity,transform'});G.fromTo('#stage s',{scaleX:0},{scaleX:1,duration:.9,clearProps:'transform'})}}
+function meet(i){const[f,n,t,,,c,q,,,,,v]=H[i];tick(300);stage(i);const d=$('#dlg');d.style.setProperty('--c',c);put('#dbody',`<h3>${n} — ${t}</h3><q>${q}</q>${pic(PORT[f][0],PORT[f][1],PORT[f][2],n+' portrait','','','max-height:40svh;object-fit:contain')}<div class="dvid"><video src="${B+v}.mp4" poster="${B+POSTER(f)}.webp" muted loop playsinline ${calm||save?'preload="none"':'autoplay'} aria-label="${n} in motion. Tap to switch sound"></video><button type="button" class="vchip">♪ Tap for sound</button></div>`);
+const dv=$('#dbody video'),dc=$('#dbody .vchip'),dt=()=>{if(dv.paused){dv.muted=false;dv.play().catch(()=>{})}else dv.muted=!dv.muted;dc.classList.toggle('on',!dv.muted);dc.textContent=dv.muted?'♪ Tap for sound':'♪ Sound on';window.__duck&&window.__duck(!dv.muted)};dv.onclick=dc.onclick=dt;trailing=true;pick();d.showModal()}
+$('#dlg').onclose=()=>{window.__duck&&window.__duck(false);$('#dbody').innerHTML='';trailing=false;pick()};
+put('#roster',H.map(([f,n,t,home,words,c],i)=>`<article class="card" style="--c:${c}"><div class="fr r45" data-pv="${H[i][11]}">${pic(PORT[f][0],PORT[f][1],PORT[f][2],n+', '+t,'','','--fy:'+[20,18,18,18,14][i]+'%')}</div><small>0${i+1}/05 · ${home}</small><h3>${n}</h3><small>${t}</small><p>${words}</p>${btn('Meet '+n.replace('Mother ','').split(' ')[0])}</article>`).join(''));$$('#roster button').forEach((b,i)=>b.onclick=()=>meet(i));stage(0);
 const STORY=['A tired warden who walked out of the ash, going back in with a burning blade.','The ash took her home, so she hunts it down one mark at a time.','A forge-keeper who mends steel mid-battle, so no blade forgets the sun.','A young scout carrying the last light into the fog.','A captain who holds the last wall so the others can walk on.'];
-$('#roster').insertAdjacentHTML('beforebegin',abs(`<div class="moments">${H.map(([f,n,t,home,,c,,,,,,v],i)=>`<article style="--c:${c}"><div class="fr"><video data-v="1" data-src="${v}.mp4" poster="v12-stage-${f}.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="${n} in motion"></video></div><small>0${i+1}/05 · ${home}</small><h3>${n}</h3><small>${t}</small><p>${STORY[i]}</p></article>`).join('')}</div>`));
+$('#roster').insertAdjacentHTML('beforebegin',abs(`<div class="moments">${H.map(([f,n,t,home,,c,,,,,,v],i)=>`<article style="--c:${c}"><div class="fr"><video data-v="1" data-src="${v}.mp4" poster="${POSTER(f)}.webp" muted loop playsinline preload="none" width="1280" height="720" aria-label="${n} in motion"></video></div><small>0${i+1}/05 · ${home}</small><h3>${n}</h3><small>${t}</small><p>${STORY[i]}</p></article>`).join('')}</div>`));
 
 /* gallery */
 const hs=['sera-hunt','maren-forge','ilya-lantern','bram-wall'].map((f,i)=>['Heroes','v12-gallery-'+f,["Sera, hunting in the fog","Maren's forge, still burning","Ilya's lantern in the Vale","Bram on the last wall"][i],1080,810,`v12-gallery-${f}.webp 1080w`]);
-const G12=[...hs,['World','v12-gallery-shot-coast','The drowned coast at dusk',1440,810,'v12-gallery-shot-coast.webp 1440w'],['World','v14-forge','Molten rivers in the forge',1920,1080,'v14-forge.webp 1920w','forge-loop'],['World','v12-gallery-region-peaks','Ridges above the crater',1440,1080,'v12-gallery-region-peaks.webp 1440w'],['World','v12-gallery-region-vale','Mist over the Fogbound Vale',1440,1080,'v12-gallery-region-vale.webp 1440w'],['Combat','v14-fight-kael','Kael answers with fire',1600,900,'v14-fight-kael.webp 1600w','veo-fight-kael'],['Combat','v14-fight-sera','Sera strikes from the ash',1600,900,'v14-fight-sera.webp 1600w','veo-fight-sera'],['Combat','ashbound-army','The Ashbound army marches',1000,562,'','veo-army'],['Combat','v12-beast-eye','The Beast opens its eye',960,1200,'v12-beast-eye.webp 960w','veo-beast-eye']];
+const G12=[...hs,['World','v12-gallery-shot-coast','The drowned coast at dusk',1440,810,'v12-gallery-shot-coast.webp 1440w'],['World','v14-forge','Molten rivers in the forge',1920,1080,'v14-forge.webp 1920w','forge-loop'],['World','v12-gallery-region-peaks','Ridges above the crater',1440,1080,'v12-gallery-region-peaks.webp 1440w'],['World','v12-gallery-region-vale','Mist over the Fogbound Vale',1440,1080,'v12-gallery-region-vale.webp 1440w'],['Combat','v14-fight-kael','Kael answers with fire',1600,900,'v14-fight-kael.webp 1600w','fight-loop'],['Combat','v14-fight-sera','Sera strikes from the ash',1600,900,'v14-fight-sera.webp 1600w','sera-loop'],['Combat','ashbound-army','The Ashbound army marches',1000,562,'','army-loop'],['Combat','v12-beast-eye','The Beast opens its eye',960,1200,'v12-beast-eye.webp 960w','feat-beast']];
 G12[0].push('sera-loop');G12[3].push('bram-loop');
-put('#gal',G12.map(([g,f,c,w,h,set,pv])=>`<button type="button" data-g="${g}"><span class="fr r43" ${pv?`data-pv="${pv}"`:''}>${pic(f,w,h,c,set||'',set?'(min-width:861px) 46vw,calc(50vw - 20px)':'')}<span class="cat">${g}</span></span><span class="cap">${c}</span></button>`).join(''));
+put('#gal',G12.map(([g,f,c,w,h,set,pv])=>`<button type="button" data-g="${g}"><span class="fr r43" ${pv?`data-pv="${pv}"`:''}>${pic(f,w,h,c,set||'',set?'(min-width:861px) 38vw,(min-width:641px) 40vw,78vw':'')}<span class="cat">${g}</span></span><span class="cap">${c}</span></button>`).join(''));
 let at=0;function box(i){const list=$$('#gal>button').filter(b=>!b.hidden);at=(i+list.length)%list.length;const k=$$('#gal>button').indexOf(list[at]),[,f,c,w,h]=G12[k];put('#dbody',`${pic(f,w,h,c,'','','max-height:60svh;object-fit:contain')}<p>${at+1} / ${list.length} · ${c}</p><div class="row">${btn('Previous')}${btn('Next')}</div>`);const[p,n]=$$('#dbody button');p.onclick=()=>box(at-1);n.onclick=()=>box(at+1);if(!$('#dlg').open)$('#dlg').showModal()}
 $$('#gal>button').forEach(b=>b.onclick=()=>box($$('#gal>button').filter(x=>!x.hidden).indexOf(b)));
 put('#filters',['All','Heroes','World','Combat'].map((f,i)=>btn(f,`aria-pressed="${!i}"`)).join(''));
 $$('#filters button').forEach(b=>b.onclick=()=>{const f=b.textContent,items=$$('#gal>button'),st=G&&window.Flip&&!calm&&Flip.getState(items);$$('#filters button').forEach(x=>x.setAttribute('aria-pressed',x==b));items.forEach(x=>x.hidden=f!='All'&&x.dataset.g!=f);if(st)Flip.from(st,{duration:.5,scale:true});window.ScrollTrigger?.refresh()});
+
+$('#gal').insertAdjacentHTML('afterend','<div class="galhud" aria-hidden="true"><i class="hzbar"></i><span id="gn">01 / 12</span></div>');
+window.__gal=p=>{const n=$$('#gal>button').filter(b=>!b.hidden).length;$('#media .hzbar').style.transform=`scaleX(${Math.max(1/n,p)})`;$('#gn').textContent=String(Math.round(p*(n-1))+1).padStart(2,'0')+' / '+String(n).padStart(2,'0')};
+const gscroll=()=>{const g=$('#gal'),m=g.scrollWidth-g.clientWidth;if(!$('#media').classList.contains('hz'))__gal(m>0?g.scrollLeft/m:0)};
+$('#gal').addEventListener('scroll',gscroll,{passive:true});$('#filters').addEventListener('click',()=>{$('#gal').scrollLeft=0;__gal(0)});__gal(0);
 
 /* how, editions, devlog, faq */
 put('#asks',[['M12 3v3M4 12h2M18 12h2M6 6l2 2M18 6l-2 2M7 16a5 5 0 0110 0M3 20h18','Walk toward the dying sun','Cross three regions on one road, with no way back.'],['M14 4l6 6-3 3-6-6zM12 10l-8 8 2 2 8-8','Forge your blade','Turn fallen embers into weapons that remember their fire.'],['M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z','Hold the last wall','Hold the wall together — or watch it fall alone.'],['M12 3c1 4-4 6-4 10a4.5 4.5 0 009 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C13.5 8 13 5 12 3z','Fight with fire','Stand in the open. Let them come to your blade.'],['M3 8h11a3 3 0 10-3-3M2 12h15a3 3 0 11-3 3M4 16h8','Move through ash','Stay unseen. The fog is a road, if you know how to walk it.']].map(([d,h,p],ai)=>`<div class="card"><span class="ghostn" aria-hidden="true">0${ai+1}</span><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FF7A2F" stroke-width="1.6" aria-hidden="true"><path d="${d}"/></svg><h3>${h}</h3><p>${p}</p></div>`).join(''));
@@ -747,9 +760,9 @@ $('#form').onsubmit=e=>{e.preventDefault();const m=$('#mail');if(!m.value||!m.ch
 $$('video[data-v]').forEach(v=>vo.observe(v));
 new IntersectionObserver(([e])=>$('header').classList.toggle('on',!e.isIntersecting),{threshold:.15}).observe($('#top'));
 new IntersectionObserver(([e])=>$('#hw').classList.toggle('here',e.isIntersecting)).observe($('#wish'));
-const ch=[['story','Story'],['play','Play'],['world','World'],['heroes','Heroes'],['media','Media'],['ed','Editions']];
+const ch=[['trailer','Trailer'],['story','Story'],['play','Play'],['world','World'],['heroes','Heroes'],['media','Media'],['ed','Editions'],['wish','Wishlist']];
 put('#rail',ch.map(([i,n])=>`<a href="#${i}"><span>${n}</span></a>`).join(''));
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('#rail a,header nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});ch.forEach(c=>co.observe($('#'+c[0])));
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;$$('#rail a,header nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});ch.forEach(c=>co.observe($('#'+c[0])));co.observe($('#top'));
 let beat=0;const scroll=()=>{$('#bar').style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`;if(calm||window.__epic)return;const r=$('#story').getBoundingClientRect(),p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight))),i=p*3|0;if(i!=beat){beat=i;$$('.beat').forEach((b,n)=>b.classList.toggle('on',n==i));$('#bn').textContent=`0${i+1}/03`;$$('#bseg i').forEach((s,n)=>s.classList.toggle('f',n<=i));$('#bmeta').textContent=['I — The dying sun','II — The one road','III — The last ember'][i]}};addEventListener('scroll',scroll,{passive:true});
 
 /* motion */
@@ -767,7 +780,7 @@ G.timeline({defaults:{ease:'ember-out'}})
  .fromTo('.hero .row .b',{y:20,opacity:0},{y:0,opacity:1,stagger:.08,duration:.6,clearProps:'opacity,transform'},'-=.35')
  ;
 /* ONE reveal system (batch) — no element gets two opacity tweens */
-const reveal=$$('.g>.card,#gal>button,.log,#faq details,#wish form,#wish .card,#beasts .card,#roster .card,#tabs,#play .sq');
+const reveal=$$('.g>.card,.log,#faq details,#wish form,#wish .card,#beasts .card,#roster .card,#tabs,#play .sq');
 reveal.forEach(e=>e.dataset.reveal=1);
 G.set(reveal,{y:44,opacity:0});
 ScrollTrigger.batch(reveal,{start:'top 92%',once:true,
@@ -784,7 +797,7 @@ mqEl.addEventListener('focus',()=>m.pause());mqEl.addEventListener('blur',()=>m.
 G.to('#top picture img',{y:70,scale:1.08,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
 G.to('#top .w',{y:-50,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
 G.fromTo('#band .fr',{scale:.92},{scale:1,ease:'none',scrollTrigger:{trigger:'#band',start:'top 80%',end:'center center',scrub:.8}});
-G.matchMedia().add('(min-width:1025px) and (min-height:760px)',()=>{ScrollTrigger.create({trigger:'#world',start:'top top',end:'+=1600',pin:true,anticipatePin:1,onUpdate:s=>region(Math.min(2,s.progress*3|0))})});
+G.matchMedia().add('(min-width:1025px) and (min-height:760px)',()=>{ScrollTrigger.create({trigger:'#world',start:'top top',end:'+=700',pin:true,anticipatePin:1,refreshPriority:5,onUpdate:s=>region(Math.min(2,s.progress*3|0))})});
 $$('section:not(.hero) .k').forEach(e=>G.fromTo(e,{x:-24,opacity:0},{x:0,opacity:1,scrollTrigger:{trigger:e,start:'top 92%',once:true},clearProps:'opacity,transform'}));
 $$('#trailer .fr,#world .fr,#stage .fr,#region .fr').forEach(e=>G.fromTo(e,{clipPath:'inset(6% 4% 6% 4%)',scale:.97},{clipPath:'inset(0% 0% 0% 0%)',scale:1,scrollTrigger:{trigger:e,start:'top 88%',once:true},clearProps:'clipPath,transform'}));
 $$('#beasts img,#roster img,.log img').forEach(e=>G.fromTo(e,{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:e,start:'top bottom',end:'top 35%',scrub:.6}}));
@@ -820,22 +833,18 @@ addEventListener('load',()=>window.ScrollTrigger?.refresh());
 const calm2=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const save2=navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType));
 const fine2=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const fireIO=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;
- const busy=window.__tr;
- if(e.intersectionRatio>.35&&!busy&&!document.hidden){if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()})},{threshold:[0,.35,.7]});
-function fireWatch(v){fireIO.observe(v)}
 /* h2 fire word */
 const FW=['sun','dark','fire','ember','light','Ashbound','road','forge'];
-document.querySelectorAll('h2').forEach(h=>{const w=FW.find(x=>new RegExp('\\b'+x+'\\b','i').test(h.textContent));if(w)h.innerHTML=h.innerHTML.replace(new RegExp('\\b('+w+')\\b','i'),'<span class="fw">$1</span>')});
+document.querySelectorAll('h2').forEach(h=>{const w=FW.find(x=>new RegExp('\\b'+x+'\\b','i').test(h.textContent));if(w){const hot=h.closest('#trailer,#story,#world,#best,#wish');h.innerHTML=h.innerHTML.replace(new RegExp('\\b('+w+')\\b','i'),(m)=>`<span class="fw${hot?' hot':''}" data-t="${m}">${m}</span>`)}});
 /* heroes stage living video */
-const HV=['v13-knight','v13-archer','veo2-maren','veo2-ilya','veo2-bram'];
+const HV=['v13-knight','v13-archer','v15-maren','v15-ilya','v15-bram'];
 const stageEl=document.querySelector('#stage');
 function stageVideo(){if(!stageEl||calm2||save2)return;const fr=stageEl.querySelector('.fr');if(!fr||fr.querySelector('video'))return;
  const m=(stageEl.querySelector('small')?.textContent||'').match(/0(\d)\/05/);const i=m?+m[1]-1:0;
  const v=document.createElement('video');v.className='stagev';v.dataset.fire=1;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';
  v.dataset.src=B2+HV[i]+'.mp4';v.setAttribute('aria-hidden','true');
  v.addEventListener('canplay',()=>v.classList.add('on'),{once:true});
- fr.append(v);fireWatch(v);}
+ v.dataset.v=1;v.poster=B2+(/maren|ilya|bram/.test(HV[i])?'v14-'+HV[i].slice(4):'v12-stage-'+['kael','sera'][i])+'.webp';fr.append(v);vo.observe(v);}
 stageVideo();
 new MutationObserver(()=>stageVideo()).observe(stageEl,{childList:true});
 /* ember sparks in band + wishlist */
@@ -853,7 +862,6 @@ if(window.gsap&&window.ScrollTrigger&&!calm2){gsap.registerPlugin(ScrollTrigger)
   gsap.to(d,{opacity:0,ease:'none',scrollTrigger:{trigger:fr,start:'top 92%',end:'top 38%',scrub:.6}})});
  document.querySelectorAll('section .k').forEach(k=>{gsap.fromTo(k,{x:-14,opacity:.35},{x:0,opacity:1,ease:'none',scrollTrigger:{trigger:k,start:'top 94%',end:'top 62%',scrub:.6}})});
  const seg=document.querySelector('#bseg');if(seg)gsap.fromTo(seg,{scaleX:.25,transformOrigin:'0 50%'},{scaleX:1,ease:'none',scrollTrigger:{trigger:'#story',start:'top 70%',end:'bottom 60%',scrub:.6}});
- if(fine2&&innerWidth>1024){document.querySelectorAll('#gal>*').forEach((el,i)=>{gsap.to(el,{x:i%2?18:-18,ease:'none',scrollTrigger:{trigger:'#media',start:'top bottom',end:'bottom top',scrub:.8}})})}
  document.querySelectorAll('#band h2,#wish h2,#trailer h2').forEach(h=>{gsap.fromTo(h,{y:26},{y:-8,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'top 30%',scrub:.7}})});
 }
 })();
@@ -930,8 +938,8 @@ if(!calm&&window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
 document.addEventListener('keydown',e=>{
  if(/INPUT|TEXTAREA/.test(document.activeElement&&document.activeElement.tagName||''))return;
  if(e.key==='m'||e.key==='M'){const b=$('.snd');if(b)b.click()}
- else if(e.key===' '&&!/BUTTON|^A$|SUMMARY/.test(document.activeElement.tagName)){const t=$('#tv'),r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();t.click()}}
- else if(e.key==='Escape'){const t=$('#tv');if(!t.paused)t.click()}});
+ else if(e.key===' '&&!/BUTTON|^A$|SUMMARY/.test(document.activeElement.tagName)){const t=$('#tv'),r=t.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){e.preventDefault();window.__tpp()}}
+ else if(e.key==='Escape'){const t=$('#tv');if(!t.paused)window.__tpp()}});
 })();
 </script>
 
@@ -951,6 +959,7 @@ if(dock){let tick=false;const upd=()=>{dock.classList.toggle('mini',scrollY>700)
 /* ambient videos: tap chip for sound, one at a time, music ducks */
 const chips=[];
 $$('video[data-v]').forEach(v=>{const fr=v.closest('.fr');if(!fr||fr.id==='screen')return;
+ if(v.classList.contains('stagev')||!SND.test(v.dataset.src||''))return;
  const c=document.createElement('button');c.type='button';c.className='vchip';
  c.textContent='♪ Tap for sound';c.setAttribute('aria-label','Play this clip with sound');
  fr.append(c);chips.push([v,c]);
@@ -959,7 +968,8 @@ $$('video[data-v]').forEach(v=>{const fr=v.closest('.fr');if(!fr||fr.id==='scree
   if(on){v.muted=true;delete v.dataset.sound;c.classList.remove('on');c.textContent='♪ Tap for sound';window.__duck&&window.__duck(false)}
   else{if(!v.src&&v.dataset.src)v.src=v.dataset.src;v.muted=false;v.dataset.sound='1';
    c.classList.add('on');c.textContent='♪ Sound on';window.__duck&&window.__duck(true);
-   v.play().catch(()=>{})}}});
+   v.play().catch(()=>{})}};
+ v.addEventListener('pause',()=>{if(v.dataset.sound){v.muted=true;delete v.dataset.sound;c.classList.remove('on');c.textContent='♪ Tap for sound';window.__duck&&window.__duck(false)}})});
 /* tab switch resets its chip */
 $$('#tabs button').forEach(b=>b.addEventListener('click',()=>{const v=$('#tabv');
  if(v){v.muted=true;delete v.dataset.sound;const c=v.closest('.fr')?.querySelector('.vchip');
@@ -974,12 +984,6 @@ addEventListener('scroll',()=>{const y=scrollY;
   else if(lastY-y>6||y<=700)dockEl.classList.remove('hide');
   clearTimeout(idleT);idleT=setTimeout(()=>dockEl.classList.remove('hide'),1600)}
  lastY=y},{passive:true});
-/* paused ambient videos get a visible play badge */
-$$('video[data-v]').forEach(v=>{const fr=v.closest('.fr');if(!fr||fr.id==='screen')return;
- const s=document.createElement('span');s.className='vstate';s.textContent='▶';s.setAttribute('aria-hidden','true');
- fr.append(s);const upd=()=>s.classList.toggle('on',!v.paused);
- v.addEventListener('play',upd);v.addEventListener('pause',upd);upd()});
-
 /* phone rail progress bars */
 $$('.rail').forEach(r=>{const p=document.createElement('div');p.className='railprog';p.setAttribute('aria-hidden','true');
  p.innerHTML='<i></i>';r.after(p);const bar=p.firstChild;
@@ -1017,7 +1021,7 @@ document.querySelectorAll('#band .fr,#world .map').forEach(fr=>{
  gsap.fromTo(m,{scale:1.12,yPercent:-3},{scale:1.12,yPercent:3,ease:'none',
   scrollTrigger:{trigger:fr,start:'top bottom',end:'bottom top',scrub:.8}})});
 document.querySelectorAll('#heroes h2,#world h2,#best h2').forEach(h=>{
- gsap.fromTo(h,{letterSpacing:'.06em',opacity:.55},{letterSpacing:'0em',opacity:1,ease:'none',
+ gsap.fromTo(h,{y:30,opacity:.55},{y:0,opacity:1,ease:'none',
   scrollTrigger:{trigger:h,start:'top 96%',end:'top 58%',scrub:.6}})});
 })();
 </script>
@@ -1069,30 +1073,32 @@ let cur=-1;const beat=i=>{if(i===cur)return;cur=i;q('#bn').textContent='0'+(i+1)
 const mm=G.matchMedia();
 mm.add('(min-width:861px)',()=>{
  /* #1 hero morphs toward the trailer */
- const h=G.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'+=100%',pin:true,scrub:1,refreshPriority:30}});
+ const h=G.timeline({scrollTrigger:{trigger:'#top',start:'top top',end:'+=90%',pin:true,scrub:1,refreshPriority:30,onUpdate:s=>window.__heat=s.progress}});
  h.fromTo('#top',{'--in':0},{'--in':1,ease:'none',duration:1},0)
-  .fromTo(a('.hero h1 div,.hero h1'),{yPercent:0,opacity:1},{yPercent:-70,opacity:0,stagger:.02,duration:.4,immediateRender:false},0)
+  .fromTo(a('.hero h1 div,.hero h1,.hero .flame'),{yPercent:0,opacity:1},{yPercent:-70,opacity:0,stagger:.02,duration:.4,immediateRender:false},0)
   .fromTo('.hero .k,.hero q,.hero .rule,.hero .row,.hero .cue',{opacity:1},{opacity:0,duration:.3,immediateRender:false},0)
   .fromTo('.bridge',{opacity:0,yPercent:80,rotationX:-60,transformPerspective:700},{opacity:1,yPercent:0,rotationX:0,duration:.5},.4);
+ /* trailer holds still while it plays */
+ if(innerHeight>=620)ScrollTrigger.create({trigger:'#player',start:'center 52%',end:'+=50%',pin:true,anticipatePin:1,refreshPriority:25,invalidateOnRefresh:true});
  /* #2 story expands to full screen, words follow the scroll */
  story.classList.add('epic');
  const words=beats.map(b=>window.SplitText?SplitText.create(b.querySelector('p'),{type:'words'}).words:[b.querySelector('p')]);
  G.set(beats,{opacity:i=>i?0:1});
- const t=G.timeline({scrollTrigger:{trigger:story,start:'top top',end:'+=220%',pin:true,scrub:1,refreshPriority:20,onUpdate:s=>beat(Math.min(2,s.progress*3|0))}});
+ const t=G.timeline({scrollTrigger:{trigger:story,start:'top top',end:'+=180%',pin:true,scrub:1,refreshPriority:20,onUpdate:s=>beat(Math.min(2,s.progress*3|0))}});
  t.fromTo('#beats',{clipPath:'inset(24% 32% 24% 32%)'},{clipPath:'inset(0% 0% 0% 0%)',ease:'none',duration:.7},0);
  beats.forEach((b,i)=>{if(i)t.to(beats[i-1],{opacity:0,duration:.2},i).to(b,{opacity:1,duration:.2},i);
   t.fromTo(b.querySelector('img'),{scale:1.25},{scale:1,ease:'none',duration:1},i).fromTo(words[i],{opacity:.1,y:14},{opacity:1,y:0,stagger:.3/words[i].length,duration:.2},i+.2)});
  /* #3 horizontal gallery */
  const media=q('#media'),gal=q('#gal');media.classList.add('hz');a('#gal img').forEach(m=>m.loading='eager');
- const bar=document.createElement('i');bar.className='hzbar';bar.setAttribute('aria-hidden','true');media.append(bar);
+ gal.scrollLeft=0;
  const dist=()=>Math.max(0,gal.scrollWidth-innerWidth);
- const skew=G.quickTo('#gal img','skewX',{duration:.4});let st;
- const hz=G.to(gal,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:media,start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,refreshPriority:-10,
-   onUpdate:s=>{G.set(bar,{scaleX:s.progress});skew(G.utils.clamp(-4,4,s.getVelocity()/-500));clearTimeout(st);st=setTimeout(()=>skew(0),120)}}});
- const focus=e=>{const b=e.target.closest('button');if(!b||!b.matches(':focus-visible'))return;const d=dist();if(d){const p=G.utils.clamp(0,1,(b.offsetLeft-innerWidth*.2)/d);scrollTo(0,hz.scrollTrigger.start+p*d)}};
+ const skew=v=>gal.style.setProperty('--sk',v.toFixed(2)+'deg');let st;
+ const hz=G.to(gal,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:media,start:'top top',end:()=>'+='+Math.min(dist(),innerHeight*1.6),pin:true,scrub:1,invalidateOnRefresh:true,refreshPriority:-10,
+   onUpdate:s=>{window.__gal&&window.__gal(s.progress);skew(G.utils.clamp(-4,4,s.getVelocity()/-500));clearTimeout(st);st=setTimeout(()=>skew(0),120)}}});
+ const focus=e=>{const b=e.target.closest('button');if(!b||!b.matches(':focus-visible'))return;const d=dist();if(d){const p=G.utils.clamp(0,1,(b.offsetLeft-innerWidth*.2)/d);scrollTo(0,hz.scrollTrigger.start+p*(hz.scrollTrigger.end-hz.scrollTrigger.start))}};
  const flt=()=>setTimeout(()=>ScrollTrigger.refresh(),600);
  gal.addEventListener('focusin',focus);q('#filters').addEventListener('click',flt);
- return()=>{story.classList.remove('epic');media.classList.remove('hz');bar.remove();gal.removeEventListener('focusin',focus);q('#filters').removeEventListener('click',flt)};
+ return()=>{story.classList.remove('epic');media.classList.remove('hz');gal.removeEventListener('focusin',focus);q('#filters').removeEventListener('click',flt)};
 });
 /* phones: no pinning, short scrubbed reveals */
 mm.add('(max-width:860px)',()=>{
@@ -1105,5 +1111,128 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.crea
  const x=G.quickTo(c,'x',{duration:.25}),y=G.quickTo(c,'y',{duration:.25});addEventListener('pointermove',e=>{x(e.clientX);y(e.clientY);G.to(c,{scale:e.target.closest('a,button,summary')?3:1,opacity:e.target.closest('dialog')?0:.9,duration:.2,overwrite:'auto'})},{passive:true})}
 ScrollTrigger.sort();ScrollTrigger.refresh();
 }))})();
+</script>
+<style>
+/* ===== v15: fire type, embers, seamless video, gallery, rhythm ===== */
+/* flame typography */
+.firewrap{position:relative;width:fit-content;max-width:100%;isolation:isolate}
+.firewrap h1{position:relative;z-index:1;color:#ffefcf;font-kerning:none;animation:blazeh 1.7s ease-in-out infinite}
+@keyframes blazeh{0%,100%{text-shadow:0 0 .02em #fff3c4,0 -.015em .04em #ffb327,0 0 .12em #e8500a99,0 6px 18px #000}33%{text-shadow:0 0 .025em #fff3c4,0 -.028em .055em #ff9d14,0 -.02em .16em #d93c08aa,0 6px 18px #000}66%{text-shadow:0 0 .015em #fff3c4,0 -.01em .035em #ffc445,0 0 .1em #f0620c88,0 6px 18px #000}}
+.hero .flame{position:absolute;inset:-.45em 0 0;padding-top:.45em;z-index:0;font:900 clamp(38px,11.4vw,168px)/1 var(--h);letter-spacing:.01em;white-space:nowrap;color:#ff6a0a;font-kerning:none;pointer-events:none;user-select:none;text-shadow:0 -.04em .02em #ffd34a,0 -.08em .03em #ffa510,0 -.12em .04em #ff7300,0 -.17em .05em #ec4a05,0 -.22em .07em #b8200599;filter:url(#flame);-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 55%,transparent 94%);mask-image:linear-gradient(transparent,#000 30%,#000 55%,transparent 94%)}
+@media(min-width:1600px){.hero .flame{font-size:clamp(38px,11.4vw,168px)}}
+@keyframes blaze{0%,100%{text-shadow:0 0 .04em #fff,0 -.02em .08em #ffe27a,0 -.05em .16em #ff8a1f,0 -.08em .32em #d32a08,0 6px 24px #000}33%{text-shadow:0 0 .03em #fff,0 -.04em .1em #ffd34d,0 -.08em .2em #ff6a00,0 -.12em .4em #b81405,0 6px 24px #000}66%{text-shadow:0 0 .05em #fff,0 -.01em .07em #ffef9e,0 -.04em .14em #ff9a2f,0 -.09em .3em #e0400a,0 6px 24px #000}}
+h2 .fw.hot{position:relative;display:inline-block;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ffe6c2;animation:blaze 2.1s ease-in-out infinite}
+h2 .fw.hot::before{content:attr(data-t);position:absolute;inset:-.4em 0 0;padding-top:.4em;z-index:-1;color:#ff6a00;pointer-events:none;user-select:none;text-shadow:0 -.04em .04em #ffd34d,0 -.11em .09em #ff6a00,0 -.2em .15em #a81405;filter:url(#flame);-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 60%,transparent 96%);mask-image:linear-gradient(transparent,#000 28%,#000 60%,transparent 96%)}
+/* ember canvas + cinematic overlays */
+.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>.embers{z-index:1}#tframe>.embers{z-index:2}footer{position:relative;isolation:isolate;overflow:clip}footer>.embers{z-index:-1}
+#tframe::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#000 4.5%,transparent 4.5% 95.5%,#000 95.5%)}
+#tframe:after{z-index:1;box-shadow:inset 0 0 140px #000d;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E")}
+#tline{z-index:3}
+.hero:after{background:radial-gradient(120% 90% at 60% 40%,transparent 50%,#05090ab0),linear-gradient(#0b141699,transparent 30%,transparent 45%,var(--bg))}
+.scene:after{background:radial-gradient(90% 80% at 50% 50%,transparent 45%,#05090acc),linear-gradient(var(--bg),#0b141640 30%,#0b141640 70%,var(--bg))}
+@media(hover:hover) and (pointer:fine){body::after{content:"";position:fixed;inset:0;z-index:14;pointer-events:none;background:radial-gradient(130% 100% at 50% 50%,transparent 62%,#0009)}}
+/* slow ember marquee */
+.emq{overflow:clip;padding:18px 0;border-block:1px solid #ff7a2f33;background:linear-gradient(90deg,#0b1416,#2a1208 50%,#0b1416);white-space:nowrap}
+.emq>div{display:flex;width:max-content;transform:skewX(var(--sk,0deg));transition:transform .35s}
+.emq span{font:900 clamp(30px,7vw,88px)/1.15 var(--h);text-transform:uppercase;padding-right:.5em;color:transparent;-webkit-text-stroke:1px #ff9a4d}
+.emq span:nth-child(3n+2){color:#ff7a2f;-webkit-text-stroke:0;text-shadow:0 0 24px #ff7a2f66}
+.emq span::after{content:"◆";font-size:.35em;vertical-align:middle;margin-left:1.2em;color:var(--e);-webkit-text-stroke:0}
+.emq>div{animation:emqrow 70s linear infinite;animation-play-state:paused}.emq.run>div{animation-play-state:running}
+@keyframes emqrow{from{translate:0 0}to{translate:-50% 0}}
+/* video is part of the page */
+.moments .fr,.livemap.fr,#feat .fr,#play .fr.sq{border:0;box-shadow:none;background:transparent}
+.moments .fr:after,.livemap.fr:after,#feat .fr:after,#play .fr.sq:after{display:none}
+.moments .fr video{-webkit-mask-image:radial-gradient(125% 115% at 50% 40%,#000 55%,transparent 98%);mask-image:radial-gradient(125% 115% at 50% 40%,#000 55%,transparent 98%);object-position:50% 20%}
+#play .fr.sq video{-webkit-mask-image:radial-gradient(115% 115% at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(115% 115% at 50% 50%,#000 60%,transparent 100%)}
+#feat .fr{margin:-20px -20px 4px;width:calc(100% + 40px)}
+#feat .fr video{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.livemap.fr{width:100%;aspect-ratio:16/9;max-height:88svh;overflow:clip;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+#stage video.stagev{object-position:50% 20%}
+.vchip,#band .vchip{top:10px;bottom:auto}
+.dvid{position:relative;max-width:800px;margin:10px auto}.dvid video{margin:0;-webkit-mask-image:radial-gradient(120% 118% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(120% 118% at 50% 50%,#000 62%,transparent 100%)}
+body.tr-view .dock{opacity:0;transform:translateY(96px);pointer-events:none}
+/* map route */
+.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+.route path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}.route .g1{stroke:#ff6a00;stroke-width:4;opacity:.4}.route .g2{stroke:#ffd9a0;stroke-width:1}
+#map .pin{z-index:2}
+/* gallery: swipe track by default, pinned track on desktop */
+#gal>button[hidden]{display:none}
+#media:not(.hz) #gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}
+#media:not(.hz) #gal>button{flex:0 0 78%;height:auto;scroll-snap-align:start}
+@media(min-width:641px){#media:not(.hz) #gal>button{flex-basis:40%}}
+#media.hz #gal .fr{transform:skewX(var(--sk,0deg));transition:transform .35s}
+.galhud{display:flex;align-items:center;gap:14px;margin-top:10px;font:13px var(--mo);color:#ffb37a;font-variant-numeric:tabular-nums}
+.galhud .hzbar{display:block;flex:1;height:2px;background:linear-gradient(90deg,#e85a17,#ffb347);transform-origin:left;transform:scaleX(.08)}
+/* phone rhythm: swipe rows, nothing cut */
+@media(max-width:640px){
+ #feat,#asks,#cards,.moments{display:flex;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-block:6px;scrollbar-width:thin;scrollbar-color:#ff7a2f55 transparent}
+ #feat>.card,#asks>.card,#cards>.card,.moments>article{flex:0 0 84%;min-width:0;scroll-snap-align:start;height:auto}
+}
+/* chapter rail you can see */
+@media(min-width:1025px){#rail{right:8px;padding:8px 6px;background:#0b1416cc;border:1px solid #ff7a2f44;border-radius:999px}#rail a{position:relative;min-height:34px;width:24px;justify-content:center}#rail a:after{width:9px;height:9px;transform:rotate(45deg);border:1px solid #ffb37a;background:transparent}#rail a.on:after{background:var(--e);box-shadow:0 0 12px var(--e)}#rail span{position:absolute;right:32px;padding:3px 8px;white-space:nowrap;pointer-events:none}}
+/* CSS scroll-driven accents (progressive) */
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .scene p{animation:v-rise linear both;animation-timeline:view();animation-range:entry 20% cover 42%}
+ .livemap video{animation:v-zoom linear both;animation-timeline:view();animation-range:cover}
+ .bandrow span,.req span{animation:v-rise linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+ .syn,.tcap{animation:v-fade linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+ #feat .fr video,#play .fr.sq video{animation:v-zoom linear both;animation-timeline:view();animation-range:cover}
+}}
+@keyframes v-rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes v-fade{from{opacity:.15}to{opacity:1}}
+@keyframes v-zoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.firewrap h1,h2 .fw.hot,.emq>div{animation:none;text-shadow:0 0 18px #ff7a2f88}.emq>div{text-shadow:none}.embers{display:none}}
+.dock{animation-fill-mode:backwards}
+@media(min-width:900px){.th{left:max(4vw,calc(50% - (100svh - 220px)*8/9 + 24px));top:28px;font-size:clamp(26px,3.2vw,52px);max-width:40vw}}
+@media(min-width:861px){main>section>h2,#ed h2{font-size:clamp(52px,6vw,7.5rem);max-width:18ch}}
+body.snd-on .b.snd[aria-pressed=true] i{color:#140b06}body.snd-on .b.snd[aria-pressed=true] .eqm b{background:#140b06}
+.firewrap{margin-top:clamp(10px,1.8vw,30px)}
+</style>
+<script>
+/* ===== v15: ember canvas, flame pause, marquee, route ===== */
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=innerWidth<=640;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* dock steps aside while the trailer (with its own sound button) is on screen */
+new IntersectionObserver(([e])=>document.body.classList.toggle('tr-view',e.intersectionRatio>.25),{threshold:[0,.25,.6]}).observe($('#tframe'));
+/* route on the painted map */
+const d='M38.4 68C56 64 62 30 86.4 28S104 56 118.4 60';
+$('#map img').insertAdjacentHTML('afterend',`<svg class="route" viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><path class="g1" pathLength="1" d="${d}"/><path class="g2" pathLength="1" d="${d}"/></svg>`);
+const svg=$('#fx');
+if(calm){svg.pauseAnimations();return}
+if(window.gsap&&window.ScrollTrigger){const wide=matchMedia('(min-width:1025px) and (min-height:760px)').matches;
+ gsap.fromTo('.route path',{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:wide?'#world':'#map',start:wide?'top 60%':'top 85%',end:wide?'+=900':'bottom 45%',scrub:.6}})}
+/* flames only animate while a flame title is visible */
+const hot=new Set,fio=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hot.add(e.target):hot.delete(e.target));hot.size?svg.unpauseAnimations():svg.pauseAnimations()});
+$$('#top,#trailer>h2,#story .stick,#world>h2,#best>h2,#wish>h2').forEach(e=>fio.observe(e));
+/* marquee: runs on screen, leans with scroll speed */
+const mio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('run',e.isIntersecting)));$$('.emq').forEach(e=>mio.observe(e));
+let vel=0,last=scrollY,back;
+addEventListener('scroll',()=>{const dy=scrollY-last;last=scrollY;vel=Math.min(60,Math.max(vel,Math.abs(dy)));
+ const k=Math.max(-9,Math.min(9,dy*-.12));$$('.emq>div').forEach(e=>e.style.setProperty('--sk',k+'deg'));
+ clearTimeout(back);back=setTimeout(()=>$$('.emq>div').forEach(e=>e.style.setProperty('--sk','0deg')),140)},{passive:true});
+/* ember canvas */
+const sprite=document.createElement('canvas');sprite.width=sprite.height=32;
+{const c=sprite.getContext('2d'),g=c.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'#fff6d8');g.addColorStop(.18,'#ffb347');g.addColorStop(.45,'rgba(255,90,20,.45)');g.addColorStop(1,'rgba(255,60,0,0)');c.fillStyle=g;c.fillRect(0,0,32,32)}
+function embers(host,base,max,isHero){if(!host)return;const cv=document.createElement('canvas');cv.className='embers';cv.setAttribute('aria-hidden','true');host.append(cv);
+ const x=cv.getContext('2d');let W=0,H=0,on=false,raf=0,prev=0;
+ const P=Array.from({length:max},()=>({x:Math.random(),y:Math.random(),r:2+Math.random()*(small?5:7),s:.03+Math.random()*.09,p:Math.random()*6.3}));
+ const size=()=>{const k=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*k;cv.height=H*k;x.setTransform(k,0,0,k,0,0)};
+ new ResizeObserver(size).observe(cv);
+ const draw=t=>{raf=0;if(!on||document.hidden)return;const dt=Math.min(.05,(t-prev)/1000||.016);prev=t;
+  const heat=isHero?(window.__heat||0):0,boost=1+vel/14+heat*2;vel*=.93;
+  const n=Math.min(max,Math.round(base*(1+vel/40+heat)));
+  x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  for(let i=0;i<n;i++){const p=P[i];p.y-=p.s*dt*boost;p.x+=(Math.sin(t/900+p.p)*.018+.012)*dt;
+   if(p.y<-.04){p.y=1.04;p.x=Math.random()}if(p.x>1.03)p.x=-.03;
+   x.globalAlpha=Math.max(0,Math.min(1,p.y*1.4))*(.65+.35*Math.sin(t/160+p.p*3));
+   const z=p.r*(1+heat*.5);x.drawImage(sprite,p.x*W-z,p.y*H-z,z*2,z*2*(1+Math.min(1.6,vel/30)))}
+  raf=requestAnimationFrame(draw)};
+ const go=()=>{if(on&&!raf&&!document.hidden){prev=performance.now();raf=requestAnimationFrame(draw)}};
+ new IntersectionObserver(([e])=>{on=e.isIntersecting;go()}).observe(host);document.addEventListener('visibilitychange',go)}
+embers($('#top'),small?22:55,small?36:110,true);
+embers($('#tframe'),small?10:24,small?18:45);
+embers($('footer'),small?18:40,small?28:70);
+})();
 </script>
 </body></html>
